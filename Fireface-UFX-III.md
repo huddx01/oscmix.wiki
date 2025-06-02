@@ -949,15 +949,10 @@ Note: The Mixable 94/54/34 channel format (24 Bit Signed Integer) modes can be s
 | 6EC0     | PB MA 64 → AN 1/2          |                                            |
 
 
-#### Mixer value format
 
-	[0-13]	vol: 1/10 fixed point, -300.0 for -inf; pan: -100-100
-	[14]	0=vol 1=pan
-	[15]	channel 2
+#### Mixer Examples with Values
 
-#### Mixer Value Examples
-
-##### Mixer Value Examples - Inputs
+##### Inputs
 
 | Register | Description                                     | Value  |
 |----------|-------------------------------------------------|--------|
@@ -1014,7 +1009,7 @@ Note: The Mixable 94/54/34 channel format (24 Bit Signed Integer) modes can be s
 
 
 
-##### Mixer Value Examples - Playbacks 
+##### Playbacks
 
 | Register | Description                                     | Value  |
 |----------|-------------------------------------------------|--------|
@@ -1083,3 +1078,10 @@ Note: The Mixable 94/54/34 channel format (24 Bit Signed Integer) modes can be s
 | 6EEE     | PB MA 64 → OUT MA 64 - Pan Left (-100)          | 0xC090 |
 | 6EEE     | PB MA 64 → OUT MA 64 - Pan Center (0 dB)        | 0xC000 |
 | 6EEE     | PB MA 64 → OUT MA 64 - Pan Right (+100)         | 0xC064 |
+
+
+#### Mixer value format
+
+	[0-13]	vol: 1/10 fixed point, -300.0 for -inf; pan: -100-100
+	[14]	0=vol 1=pan
+	[15]	channel 2
