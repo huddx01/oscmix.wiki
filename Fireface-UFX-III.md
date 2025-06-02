@@ -848,7 +848,6 @@ Note: The Mixable 94/54/34 channel format (24 Bit Signed Integer) modes can be s
 | 56C0     | IN MA 62 → AN 1/2          |                                            |
 | 5700     | IN MA 63 → AN 1/2          |                                            |
 | 5740     | IN MA 64 → AN 1/2          |                                            |
-| ----     | ------                     | -----------------------------------------  |
 
 #### Mixer Playbacks
 
@@ -958,9 +957,9 @@ Note: The Mixable 94/54/34 channel format (24 Bit Signed Integer) modes can be s
 
 #### Mixer Value Examples
 
+##### Mixer Value Examples - Inputs
+
 | Register | Description                                     | Value  |
-|----------|-------------------------------------------------|--------|
-|          | INPUTS                                          |        |
 |----------|-------------------------------------------------|--------|
 | 4000     | IN AN 1 → OUT AN 1 - Volume min (-300 dB)       | 0x3448 |
 | 4000     | IN AN 1 → OUT AN 1 - Volume max (0 dB)          | 0x0000 |
@@ -974,7 +973,6 @@ Note: The Mixable 94/54/34 channel format (24 Bit Signed Integer) modes can be s
 | 4000     | IN AN 1 → OUT AN 2 - Pan Center (0 dB)          | 0xC000 |
 | 4000     | IN AN 1 → OUT AN 2 - Pan Right (+100)           | 0xC064 |
 |----------|-------------------------------------------------|--------|
-|----------|-------------------------------------------------|--------|
 | 4001     | IN AN 1 → OUT AN 3 - Volume min (-300 dB)       | 0x3448 |
 | 4001     | IN AN 1 → OUT AN 3 - Volume max (0 dB)          | 0x0000 |
 | 4001     | IN AN 1 → OUT AN 3 - Pan Left (-100)            | 0x4090 |
@@ -986,7 +984,6 @@ Note: The Mixable 94/54/34 channel format (24 Bit Signed Integer) modes can be s
 | 4001     | IN AN 1 → OUT AN 4 - Pan Left (-100)            | 0xC090 |
 | 4001     | IN AN 1 → OUT AN 4 - Pan Center (0 dB)          | 0xC000 |
 | 4001     | IN AN 1 → OUT AN 4 - Pan Right (+100)           | 0xC064 |
-|----------|-------------------------------------------------|--------|
 |----------|-------------------------------------------------|--------|
 | ...      | ...                                             | ...    |
 |----------|-------------------------------------------------|--------|
@@ -1014,9 +1011,12 @@ Note: The Mixable 94/54/34 channel format (24 Bit Signed Integer) modes can be s
 | 576E     | IN MA 64 → OUT MA 64  - Pan Left (-100)         | 0xC090 |
 | 576E     | IN MA 64 → OUT MA 64  - Pan Center (0 dB)       | 0xC000 |
 | 576E     | IN MA 64 → OUT MA 64  - Pan Right (+100)        | 0xC064 |
-|----------|-------------------------------------------------|--------|
-|----------|-------------------------------------------------|--------|
-|          | PLAYBACKS                                       |        |
+
+
+
+##### Mixer Value Examples - Playbacks 
+
+| Register | Description                                     | Value  |
 |----------|-------------------------------------------------|--------|
 | 5780     | PB AN 1 → OUT AN 1 - Volume min (-300 dB)       | 0x3448 |
 | 5780     | PB AN 1 → OUT AN 1 - Volume max (0 dB)          | 0x0000 |
@@ -1029,7 +1029,6 @@ Note: The Mixable 94/54/34 channel format (24 Bit Signed Integer) modes can be s
 | 5780     | PB AN 1 → OUT AN 2 - Pan Left (-100)            | 0xC090 |
 | 5780     | PB AN 1 → OUT AN 2 - Pan Center (0 dB)          | 0xC000 |
 | 5780     | PB AN 1 → OUT AN 2 - Pan Right (+100)           | 0xC064 |
-|----------|-------------------------------------------------|--------|
 |----------|-------------------------------------------------|--------|
 | 5781     | PB AN 1 → OUT AN 3 - Volume min (-300 dB)       | 0x3448 |
 | 5781     | PB AN 1 → OUT AN 3 - Volume max (0 dB)          | 0x0000 |
@@ -1045,7 +1044,6 @@ Note: The Mixable 94/54/34 channel format (24 Bit Signed Integer) modes can be s
 |----------|-------------------------------------------------|--------|
 | ...      | ...                                             | ...    |
 |----------|-------------------------------------------------|--------|
-|----------|-------------------------------------------------|--------|
 | 57C0     | PB AN 2 → OUT AN 1 - Volume min (-300 dB)       | 0x3448 |
 | 57C0     | PB AN 2 → OUT AN 1 - Volume max (0 dB)          | 0x0000 |
 | 57C0     | PB AN 2 → OUT AN 1 - Pan Left (-100)            | 0x4090 |
@@ -1058,11 +1056,7 @@ Note: The Mixable 94/54/34 channel format (24 Bit Signed Integer) modes can be s
 | 57C0     | PB AN 2 → OUT AN 2 - Pan Center (0 dB)          | 0xC000 |
 | 57C0     | PB AN 2 → OUT AN 2 - Pan Right (+100)           | 0xC064 |
 |----------|-------------------------------------------------|--------|
-|----------|-------------------------------------------------|--------|
 | ...      | ...                                             | ...    |
-| ...      | ...                                             | ...    |
-| ...      | ...                                             | ...    |
-|----------|-------------------------------------------------|--------|
 |----------|-------------------------------------------------|--------|
 | 6EC0     | PB MA 64 → OUT AN 1 - Volume min (-300 dB)      | 0x3448 |
 | 6EC0     | PB MA 64 → OUT AN 1 - Volume max (0 dB)         | 0x0000 |
@@ -1089,4 +1083,3 @@ Note: The Mixable 94/54/34 channel format (24 Bit Signed Integer) modes can be s
 | 6EEE     | PB MA 64 → OUT MA 64 - Pan Left (-100)          | 0xC090 |
 | 6EEE     | PB MA 64 → OUT MA 64 - Pan Center (0 dB)        | 0xC000 |
 | 6EEE     | PB MA 64 → OUT MA 64 - Pan Right (+100)         | 0xC064 |
-|----------|-------------------------------------------------|--------|
