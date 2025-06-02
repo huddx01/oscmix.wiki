@@ -652,8 +652,9 @@ Note: The Mixable 94/54/34 channel format (24 Bit Signed Integer) modes can be s
 | 3E09     | date                       | [0:4]=day [5:8]=month [9:13]=year - 2000   |x                |
 
 
+### DUREC
 
-### DUREC [W]
+#### Set DUREC [W]
 
 | Register | Description       | Details                                                                                                                                  |
 |----------|-------------------|------------------------------------------------------------------------------------------------------------------------------------------|
@@ -665,7 +666,7 @@ Note: The Mixable 94/54/34 channel format (24 Bit Signed Integer) modes can be s
 | 3E9F     | Next Track         | 0xFFFF=STOP, 0x8000=TRACK 1, 0x8001=TRACK 2, ...                                                                                        |
 | 3EA0     | Play Mode          | 0x8000=SINGLE, 0x8001=UFX SINGLE, 0x8002=CONTINUOUS, 0x8003=SINGLE NEXT, 0x8004=REPEAT SINGLE, 0x8005=REPEAT ALL                        |
 
-### DUREC STATUS [R]
+#### Get DUREC State [R]
 
 | Register | Description              | Details                                                                                                                                         |
 |----------|--------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------|
