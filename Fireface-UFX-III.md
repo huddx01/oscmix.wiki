@@ -588,7 +588,7 @@
 | 3066     | word clock single speed    | 0=off 1=on                                 |x **(fixed)**    |
 | 3067     | word clock term            | 0=off 1=on                                 |x **(fixed)**    |
 
-### Clock - Available Sample Rates (on MacOS in CC-Mode)
+#### Clock - Available Sample Rates (on MacOS in CC-Mode)
 
 | Value | Sample Rate | 94ch      | 54ch      | 34ch      |
 |-------|-------------|-----------|-----------|-----------|
