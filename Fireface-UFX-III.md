@@ -3,7 +3,7 @@
 ## USB-mode
 
 In USB-mode, registers are set by the host through bulk endpoint 5, and the device notifies the host of updates through bulk endpoint 10. Levels are sent from the unit through bulk endpoint 4.
-URB requests are used for hardware related settings.
+URB control requests are used for hardware related settings.
 
 
 ## Registers
