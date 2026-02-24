@@ -288,71 +288,69 @@
 
 ### Room EQ
 
-[FIXME: 30A0 seems **not** to be the starting reg for Room EQ (PH12 and DSP load/version cannot be both 3200)](#3200)
-
-| Register | Description              | Details                                                       |
-| -------- | ------------------------ | ------------------------------------------------------------- |
-| 30A0     | AN 1 delay               | 1/100 fixed point, 0.00ms-42.50ms                             |
-| 30A1     | AN 1 room EQ enable      | 0=off 1=on                                                    |
-| 30A2     | AN 1 room EQ band 1 type | 0=Bell 1=Low Shelf 2=High Pass 3=Low Pass                     |
-| 30A3     | AN 1 room EQ band 1 gain | 1/10 fixed point, -20.0dB-20.0dB                              |
-| 30A4     | AN 1 room EQ band 1 freq | 20Hz-20000Hz                                                  |
-| 30A5     | AN 1 room EQ band 1 q    | 0.4-9.9                                                       |
-| 30A6     | AN 1 room EQ band 2 gain | 1/10 fixed point, -20.0dB-20.0dB                              |
-| 30A7     | AN 1 room EQ band 2 freq | 20Hz-20000Hz                                                  |
-| 30A8     | AN 1 room EQ band 2 q    | 0.4-9.9                                                       |
-| 30A9     | AN 1 room EQ band 3 gain | 1/10 fixed point, -20.0dB-20.0dB                              |
-| 30AA     | AN 1 room EQ band 3 freq | 20Hz-20000Hz                                                  |
-| 30AB     | AN 1 room EQ band 3 q    | 0.4-9.9                                                       |
-| 30AC     | AN 1 room EQ band 4 gain | 1/10 fixed point, -20.0dB-20.0dB                              |
-| 30AD     | AN 1 room EQ band 4 freq | 20Hz-20000Hz                                                  |
-| 30AE     | AN 1 room EQ band 4 q    | 0.4-9.9                                                       |
-| 30AF     | AN 1 room EQ band 5 gain | 1/10 fixed point, -20.0dB-20.0dB                              |
-| 30B0     | AN 1 room EQ band 5 freq | 20Hz-20000Hz                                                  |
-| 30B1     | AN 1 room EQ band 5 q    | 0.4-9.9                                                       |
-| 30B2     | AN 1 room EQ band 6 gain | 1/10 fixed point, -20.0dB-20.0dB                              |
-| 30B3     | AN 1 room EQ band 6 freq | 20Hz-20000Hz                                                  |
-| 30B4     | AN 1 room EQ band 6 q    | 0.4-9.9                                                       |
-| 30B5     | AN 1 room EQ band 7 gain | 1/10 fixed point, -20.0dB-20.0dB                              |
-| 30B6     | AN 1 room EQ band 7 freq | 20Hz-20000Hz                                                  |
-| 30B7     | AN 1 room EQ band 7 q    | 0.4-9.9                                                       |
-| 30B8     | AN 1 room EQ band 8 type | 0=Bell 1=High Shelf 2=Low Pass 3=High Pass                    |
-| 30B9     | AN 1 room EQ band 8 gain | 1/10 fixed point, -20.0dB-20.0dB                              |
-| 30BA     | AN 1 room EQ band 8 freq | 20Hz-20000Hz                                                  |
-| 30BB     | AN 1 room EQ band 8 q    | 0.4-9.9                                                       |
-| 30BC     | AN 1 room EQ band 9 type | 0=Bell 1=High Shelf 2=Low Pass 3=High Pass                    |
-| 30BD     | AN 1 room EQ band 9 gain | 1/10 fixed point, -20.0dB-20.0dB                              |
-| 30BE     | AN 1 room EQ band 9 freq | 20Hz-20000Hz                                                  |
-| 30BF     | AN 1 room EQ band 9 q    | 0.4-9.9                                                       |
-| 30C0     | AN 2 room EQ             |                                                               |
-| 30E0     | AN 3 room EQ             |                                                               |
-| 3100     | AN 4 room EQ             |                                                               |
-| 3120     | AN 5 room EQ             |                                                               |
-| 3140     | AN 6 room EQ             |                                                               |
-| 3160     | AN 7 room EQ             |                                                               |
-| 3180     | AN 8 room EQ             |                                                               |
-| 31A0     | PH 9 room EQ             |                                                               |
-| 31C0     | PH 10 room EQ            |                                                               |
-| 31E0     | PH 11 room EQ            |                                                               |
-| 3200     | PH 12 room EQ            |  [FIXME: 3200 seems to be DSP version/load](#3200) |
-| 3220     | AES L room EQ            |                                                               |
-| 3240     | AES R room EQ            |                                                               |
-| 3260     | ADAT 1 room EQ           |                                                               |
-| 3280     | ADAT 2 room EQ           |                                                               |
-| 32A0     | ADAT 3 room EQ           |                                                               |
-| 32C0     | ADAT 4 room EQ           |                                                               |
-| 32E0     | ADAT 5 room EQ           |                                                               |
-| 3300     | ADAT 6 room EQ           |                                                               |
-| 3320     | ADAT 7 room EQ           |                                                               |
-| 3340     | ADAT 8 room EQ           |                                                               |
-| 3360     | ADAT 9 room EQ           |                                                               |
-| 3380     | ADAT 10 room EQ          |                                                               |
-| 33A0     | ADAT 11 room EQ          |                                                               |
-| 33C0     | ADAT 12 room EQ          |                                                               |
-| 33E0     | ADAT 13 room EQ          |                                                               |
-| 3400     | ADAT 14 room EQ          |                                                               |
-| 3420     | ADAT 15 room EQ          |                                                               |
-| 3440     | ADAT 16 room EQ          |                                                               |
+| Register              | Description                  | Details                                    |
+|-----------------------|------------------------------|--------------------------------------------|
+| 3426[R]/30A0[W]       | AN 1 delay                   | 1/100 fixed point, 0.00ms-42.50ms          |
+| 3427[R]/30A1[W]       | AN 1 room EQ enable          | 0=off 1=on                                 |
+| 3428[R]/30A2[W]       | AN 1 room EQ band 1 type     | 0=Bell 1=Low Shelf 2=High Pass 3=Low Pass  |
+| 3429[R]/30A3[W]       | AN 1 room EQ band 1 gain     | 1/10 fixed point, -20.0dB-20.0dB           |
+| 342A[R]/30A4[W]       | AN 1 room EQ band 1 freq     | 20Hz-20000Hz                               |
+| 342B[R]/30A5[W]       | AN 1 room EQ band 1 q        | 0.4-9.9                                    |
+| 342C[R]/30A6[W]       | AN 1 room EQ band 2 gain     | 1/10 fixed point, -20.0dB-20.0dB           |
+| 342D[R]/30A7[W]       | AN 1 room EQ band 2 freq     | 20Hz-20000Hz                               |
+| 342E[R]/30A8[W]       | AN 1 room EQ band 2 q        | 0.4-9.9                                    |
+| 342F[R]/30A9[W]       | AN 1 room EQ band 3 gain     | 1/10 fixed point, -20.0dB-20.0dB           |
+| 3430[R]/30AA[W]       | AN 1 room EQ band 3 freq     | 20Hz-20000Hz                               |
+| 3431[R]/30AB[W]       | AN 1 room EQ band 3 q        | 0.4-9.9                                    |
+| 3432[R]/30AC[W]       | AN 1 room EQ band 4 gain     | 1/10 fixed point, -20.0dB-20.0dB           |
+| 3433[R]/30AD[W]       | AN 1 room EQ band 4 freq     | 20Hz-20000Hz                               |
+| 3434[R]/30AE[W]       | AN 1 room EQ band 4 q        | 0.4-9.9                                    |
+| 3435[R]/30AF[W]       | AN 1 room EQ band 5 gain     | 1/10 fixed point, -20.0dB-20.0dB           |
+| 3436[R]/30B0[W]       | AN 1 room EQ band 5 freq     | 20Hz-20000Hz                               |
+| 3437[R]/30B1[W]       | AN 1 room EQ band 5 q        | 0.4-9.9                                    |
+| 3438[R]/30B2[W]       | AN 1 room EQ band 6 gain     | 1/10 fixed point, -20.0dB-20.0dB           |
+| 3439[R]/30B3[W]       | AN 1 room EQ band 6 freq     | 20Hz-20000Hz                               |
+| 343A[R]/30B4[W]       | AN 1 room EQ band 6 q        | 0.4-9.9                                    |
+| 343B[R]/30B5[W]       | AN 1 room EQ band 7 gain     | 1/10 fixed point, -20.0dB-20.0dB           |
+| 343C[R]/30B6[W]       | AN 1 room EQ band 7 freq     | 20Hz-20000Hz                               |
+| 343D[R]/30B7[W]       | AN 1 room EQ band 7 q        | 0.4-9.9                                    |
+| 343E[R]/30B8[W]       | AN 1 room EQ band 8 type     | 0=Bell 1=High Shelf 2=Low Pass 3=High Pass |
+| 343F[R]/30B9[W]       | AN 1 room EQ band 8 gain     | 1/10 fixed point, -20.0dB-20.0dB           |
+| 3440[R]/30BA[W]       | AN 1 room EQ band 8 freq     | 20Hz-20000Hz                               |
+| 3441[R]/30BB[W]       | AN 1 room EQ band 8 q        | 0.4-9.9                                    |
+| 3442[R]/30BC[W]       | AN 1 room EQ band 9 type     | 0=Bell 1=High Shelf 2=Low Pass 3=High Pass |
+| 3443[R]/30BD[W]       | AN 1 room EQ band 9 gain     | 1/10 fixed point, -20.0dB-20.0dB           |
+| 3444[R]/30BE[W]       | AN 1 room EQ band 9 freq     | 20Hz-20000Hz                               |
+| 3445[R]/30BF[W]       | AN 1 room EQ band 9 q        | 0.4-9.9                                    |
+| 3446[R]/30C0[W]       | AN 2 room EQ                 |                                            |
+| 3466[R]/30E0[W]       | AN 3 room EQ                 |                                            |
+| 3486[R]/3100[W]       | AN 4 room EQ                 |                                            |
+| 34A6[R]/3120[W]       | AN 5 room EQ                 |                                            |
+| 34C6[R]/3140[W]       | AN 6 room EQ                 |                                            |
+| 34E6[R]/3160[W]       | AN 7 room EQ                 |                                            |
+| 3506[R]/3180[W]       | AN 8 room EQ                 |                                            |
+| 3526[R]/31A0[W]       | PH 9 room EQ                 |                                            |
+| 3546[R]/31C0[W]       | PH 10 room EQ                |                                            |
+| 3566[R]/31E0[W]       | PH 11 room EQ                |                                            |
+| 3586[R]/3200[W]       | PH 12 room EQ                |                                            |
+| 35A6[R]/3220[W]       | AES L room EQ                |                                            |
+| 35C6[R]/3240[W]       | AES R room EQ                |                                            |
+| 35E6[R]/3260[W]       | ADAT 1 room EQ               |                                            |
+| 3606[R]/3280[W]       | ADAT 2 room EQ               |                                            |
+| 3626[R]/32A0[W]       | ADAT 3 room EQ               |                                            |
+| 3646[R]/32C0[W]       | ADAT 4 room EQ               |                                            |
+| 3666[R]/32E0[W]       | ADAT 5 room EQ               |                                            |
+| 3686[R]/3300[W]       | ADAT 6 room EQ               |                                            |
+| 36A6[R]/3320[W]       | ADAT 7 room EQ               |                                            |
+| 36C6[R]/3340[W]       | ADAT 8 room EQ               |                                            |
+| 36E6[R]/3360[W]       | ADAT 9 room EQ               |                                            |
+| 3706[R]/3380[W]       | ADAT 10 room EQ              |                                            |
+| 3726[R]/33A0[W]       | ADAT 11 room EQ              |                                            |
+| 3746[R]/33C0[W]       | ADAT 12 room EQ              |                                            |
+| 3766[R]/33E0[W]       | ADAT 13 room EQ              |                                            |
+| 3786[R]/3400[W]       | ADAT 14 room EQ              |                                            |
+| 37A6[R]/3420[W]       | ADAT 15 room EQ              |                                            |
+| 37C6[R]/3440[W]       | ADAT 16 room EQ              |                                            |
 
 ### Control Room
 
