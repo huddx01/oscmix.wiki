@@ -374,30 +374,30 @@
 
 ### Hardware
 
-| Register           | Description            | Details                                                           |
-| -------------------| ---------------------- | ----------------------------------------------------------------- |
-| 3078               | AES input              | 0=XLR 1=Optical 2                                                 |
-| 3079[R]/3087[W] -E | optical out 1          | 0=ADAT 1=SPDIF                                                    |
-| 307A[R]/3088[W] -E | optical out 2          | 0=ADAT 1=SPDIF 2=AES                                              |
-| 307B[R]/307A[W] -1 | SPDIF Output           | 0=Consumer 1=Professional                                         |
-| 307C[R]/307B[W] -1 | CC (or Interface) Mode | 0=off 1=on                                                        |
-| 307D[R]/307C[W] -1 | CC Routing             | 0=24ch. 1=Phones                                                  |
-| 307E[R]/307D[W] -1 | standalone MIDI        | 0=off 1=MIDI 1 2=MIDI 2                                           |
-| 307F[R]/307E[W] -1 | standalone ARC         | 0=volume 1=1s op 2=normal                                         |
-| 3080[R]/307F[W] -1 | Lock Keys              | 0=off 1=Keys op 2=All                                             |
-| 3081[R]/3080[W] -1 | Remap Keys             | 0=off 1=on                                                        |
-| 3082[R]/3081[W] -1 | MIC / GAIN             | 0=Default 1=Setup ... 0x0021=TotalMix                             |
-| 3083[R]/3082[W] -1 | REC / PLAY             | 0=Default 1=Setup ... 0x0021=TotalMix                             |
-| 3084[R]/3083[W] -1 | CHAN / MIX             | 0=Default 1=Setup ... 0x0021=TotalMix                             |
-| 3085[R]/3084[W] -1 | SETUP / REV            | 0=Default 1=Setup ... 0x0021=TotalMix                             |
-| 3086[R]/3085[W] -1 | LCD contrast           | -20 to 20 (-20=0xFFEC, -1=0xFFFF, 0=0x0000, 1= 0x0001, 20=0x0014) |
-| 3200               | DSP version/load       | [0:7]=DSP load [8:15]=DSP version                                 |
-| 3201               | DSP function available |                                                                   |
-| 3202               | DSP function overload  | [8:15]=channel                                                    |
-| 3203               | ARC encoder delta      |                                                                   |
-| 3D43?              | standalone MIDI        |                                                                   |
-| 3D44?              | CC-mode                | 0=off 1=on                                                        |
-| 3D45?              | standalone ARC         |                                                                   |
+| Register           | Description            | Details                                                          |
+| ------------------ | ---------------------- | ---------------------------------------------------------------- |
+| 3078               | AES input              | 0=XLR 1=Optical 2                                                |
+| 3079[R]/3087[W]-E | optical out 1          | 0=ADAT 1=SPDIF                                                   |
+| 307A[R]/3088[W]-E | optical out 2          | 0=ADAT 1=SPDIF 2=AES                                             |
+| 307B[R]/307A[W]-1 | SPDIF Output           | 0=Consumer 1=Professional                                        |
+| 307C[R]/307B[W]-1 | CC (or Interface) Mode | 0=off 1=on                                                       |
+| 307D[R]/307C[W]-1 | CC Routing             | 0=24ch. 1=Phones                                                 |
+| 307E[R]/307D[W]-1 | standalone MIDI        | 0=off 1=MIDI 1 2=MIDI 2                                          |
+| 307F[R]/307E[W]-1 | standalone ARC         | 0=volume 1=1s op 2=normal                                        |
+| 3080[R]/307F[W]-1 | Lock Keys              | 0=off 1=Keys op 2=All                                            |
+| 3081[R]/3080[W]-1 | Remap Keys             | 0=off 1=on                                                       |
+| 3082[R]/3081[W]-1 | MIC / GAIN             | 0=Default 1=Setup ... 0x0021=TotalMix                            |
+| 3083[R]/3082[W]-1 | REC / PLAY             | 0=Default 1=Setup ... 0x0021=TotalMix                            |
+| 3084[R]/3083[W]-1 | CHAN / MIX             | 0=Default 1=Setup ... 0x0021=TotalMix                            |
+| 3085[R]/3084[W]-1 | SETUP / REV            | 0=Default 1=Setup ... 0x0021=TotalMix                            |
+| 3086[R]/3085[W]-1 | LCD contrast           | -20 to 20 (-20=0xFFEC, -1=0xFFFF, 0=0x0000, 1=0x0001, 20=0x0014) |
+| 3200               | DSP version/load       | [0:7]=DSP load [8:15]=DSP version                                |
+| 3201               | DSP function available |                                                                  |
+| 3202               | DSP function overload  | [8:15]=channel                                                   |
+| 3203               | ARC encoder delta      |                                                                  |
+| 3D43?              | standalone MIDI        |                                                                  |
+| 3D44?              | CC-mode                | 0=off 1=on                                                       |
+| 3D45?              | standalone ARC         |                                                                  |
 
 ### State
 
