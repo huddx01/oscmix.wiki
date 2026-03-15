@@ -1,5 +1,10 @@
 # Fireface 802
 
+## USB-mode
+
+In USB-mode, registers are set by the host through bulk endpoint 12, and the device notifies the host of updates through bulk endpoint 13. Levels are sent from the unit through bulk endpoint 5.
+URB control requests are used for hardware related settings.
+
 ## Registers
 
 ### Inputs

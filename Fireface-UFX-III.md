@@ -9,581 +9,593 @@ URB control requests are used for hardware related settings.
 
 ### Inputs
 
-| Register | Description                | Details                                    | Notes (x=verified)       |
-| -------- | -------------------------- | ------------------------------------------ | ------------------------ |
-| 0000     | AN 1 mute                  | 0=off 1=on                                 | x                        |
-| 0001     | AN 1 fx send               | 1/10 fixed point, -65.0dB-0.0dB            | x                        |
-| 0002     | AN 1 stereo                | 0=off 1=on                                 | x                        |
-| 0003     | AN 1 record                | 0=off 1=on                                 | x                        |
-| 0004     | AN 1 Channel Name?         | All channels set to 0xa                    | x                        |
-| 0005     | AN 1 play channel          | 0=off 1=1/2 2=2/3 ... 79=79/80             | x                        |
-| 0006     | AN 1 width                 | 1/100 fixed point, -1.00-1.00              | -1=ff9c,0=0000,+1=0064 x |
-| 0007     | AN 1 msproc                | 0=off 1=on                                 | x                        |
-| 0008     | AN 1 phase invert          | 0=off 1=on                                 | x                        |
-| 0009     | AN 1 gain                  | 1/10 fixed point, 0.0dB-12.0dB             | x                        |
-| 000A     | AN 1 reflevel              | 0=+13 dBu 1=+19dBu                         | x                        |
-| 000D     | AN 1 low cut enabled       | 0=off 1=on                                 | x                        |
-| 000E     | AN 1 low cut freq          | 20Hz-500Hz                                 | x                        |
-| 000F     | AN 1 low cut slope         | 0=6dB/oct 1=12dB/oct 2=18dB/oct 3=24dB/oct | x                        |
-| 0010     | AN 1 eq enabled            | 0=off 1=on                                 | x                        |
-| 0011     | AN 1 eq band 1 type        | 0=Peak 1=Low Shelf 2=High Pass 3=Low Pass  | x                        |
-| 0012     | AN 1 eq band 1 gain        | 1/10 fixed point, -20.0dB-20.0dB           | x                        |
-| 0013     | AN 1 eq band 1 freq        | 20Hz-20000Hz                               | x                        |
-| 0014     | AN 1 eq band 1 q           | 1/10 fixed point, 0.4-9.9                  | x                        |
-| 0015     | AN 1 eq band 2 gain        | 1/10 fixed point, -20.0dB-20.0dB           | x                        |
-| 0016     | AN 1 eq band 2 freq        | 20Hz-20000Hz                               | x                        |
-| 0017     | AN 1 eq band 2 q           | 1/10 fixed point, 0.4-9.9                  | x                        |
-| 0018     | AN 1 eq band 3 type        | 0=Peak 1=High Shelf 2=Low Pass 3=High Pass | x                        |
-| 0019     | AN 1 eq band 3 gain        | 1/10 fixed point, -20.0dB-20.0dB           | x                        |
-| 001A     | AN 1 eq band 3 freq        | 20Hz-20000Hz                               | x                        |
-| 001B     | AN 1 eq band 3 q           | 1/10 fixed point, 0.4-9.9                  | x                        |
-| 001C     | AN 1 dynamics enabled      | 0=off 1=on                                 | x                        |
-| 001D     | AN 1 dynamics gain         | 1/10 fixed point, -30.0dB-30.0dB           | x                        |
-| 001E     | AN 1 dynamics attack       | 0-200                                      | x                        |
-| 001F     | AN 1 dynamics release      | 100-999                                    | x                        |
-| 0020     | AN 1 dynamics comp. thres. | 1/10 fixed point, -60.0dB-0.0dB            | x                        |
-| 0021     | AN 1 dynamics comp. ratio  | 1/10 fixed point, 1.0-10.0                 | x                        |
-| 0022     | AN 1 dynamics exp. thres.  | 1/10 fixed point, -99.0dB--20.0dB          | x                        |
-| 0023     | AN 1 dynamics exp. ratio   | 1/10 fixed point, 1.0-10.0                 | x                        |
-| 0024     | AN 1 autolevel enabled     | 0=off 1=on                                 | x                        |
-| 0025     | AN 1 autolevel max gain    | 1/10 fixed point, 0.0dB-18.0dB             | x                        |
-| 0026     | AN 1 autolevel headroom    | 1/10 fixed point, 3.0dB-12.0dB             | x                        |
-| 0027     | AN 1 autolevel rise time   | 1/10 fixed point, 0.1-9.9                  | x                        |
-| ---      | ---                        | ---                                        |                          |
-| 0030     | AN 2 mute                  | 0=off 1=on                                 | x                        |
-| 0031     | AN 2 fx send               | 1/10 fixed point, -65.0dB-0.0dB            | x                        |
-| 0032     | AN 2 stereo                | 0=off 1=on                                 | x                        |
-| 0033     | AN 2 record                | 0=off 1=on                                 | x                        |
-| 0034     | AN 2 Channel Name?         | All chennels set to 0xa                    | x                        |
-| 0035     | AN 2 play channel          | 0=off 1=1/2 2=2/3 ... 79=79/80             | x                        |
-| 0036     | AN 2 width                 | 1/100 fixed point, -1.00-1.00              | -=ff9c,0=0000,+1=0064 x  |
-| 0037     | AN 2 msproc                | 0=off 1=on                                 | x                        |
-| 0038     | AN 2 phase invert          | 0=off 1=on                                 | x                        |
-| 0039     | AN 2 gain                  | 1/10 fixed point, 0.0dB-12.0dB             | x                        |
-| 003A     | AN 2 reflevel              | 0=+13 dBu 1=+19dBu                         | x                        |
-| 003D     | AN 2 low cut enabled       | 0=off 1=on                                 | x                        |
-| 003E     | AN 2 low cut freq          | 20Hz-500Hz                                 | x                        |
-| 003F     | AN 2 low cut slope         | 0=6dB/oct 1=12dB/oct 2=18dB/oct 3=24dB/oct | x                        |
-| 0040     | AN 2 eq enabled            | 0=off 1=on                                 | x                        |
-| 0041     | AN 2 eq band 1 type        | 0=Peak 1=Low Shelf 2=High Pass 3=Low Pass  | x                        |
-| 0042     | AN 2 eq band 1 gain        | 1/10 fixed point, -20.0dB-20.0dB           | x                        |
-| 0043     | AN 2 eq band 1 freq        | 20Hz-20000Hz                               | x                        |
-| 0044     | AN 2 eq band 1 q           | 1/10 fixed point, 0.4-9.9                  | x                        |
-| 0045     | AN 2 eq band 2 gain        | 1/10 fixed point, -20.0dB-20.0dB           | x                        |
-| 0046     | AN 2 eq band 2 freq        | 20Hz-20000Hz                               | x                        |
-| 0047     | AN 2 eq band 2 q           | 1/10 fixed point, 0.4-9.9                  | x                        |
-| 0048     | AN 2 eq band 3 type        | 0=Peak 1=High Shelf 2=Low Pass 3=High Pass | x                        |
-| 0049     | AN 2 eq band 3 gain        | 1/10 fixed point, -20.0dB-20.0dB           | x                        |
-| 004A     | AN 2 eq band 3 freq        | 20Hz-20000Hz                               | x                        |
-| 004B     | AN 2 eq band 3 q           | 1/10 fixed point, 0.4-9.9                  | x                        |
-| 004C     | AN 2 dynamics enabled      | 0=off 1=on                                 | x                        |
-| 004D     | AN 2 dynamics gain         | 1/10 fixed point, -30.0dB-30.0dB           | x                        |
-| 004E     | AN 2 dynamics attack       | 0-200                                      | x                        |
-| 004F     | AN 2 dynamics release      | 100-999                                    | x                        |
-| 0050     | AN 2 dynamics comp. thres. | 1/10 fixed point, -60.0dB-0.0dB            | x                        |
-| 0051     | AN 2 dynamics comp. ratio  | 1/10 fixed point, 1.0-10.0                 | x                        |
-| 0052     | AN 2 dynamics exp. thres.  | 1/10 fixed point, -99.0dB--20.0dB          | x                        |
-| 0053     | AN 2 dynamics exp. ratio   | 1/10 fixed point, 1.0-10.0                 | x                        |
-| 0054     | AN 2 autolevel enabled     | 0=off 1=on                                 | x                        |
-| 0055     | AN 2 autolevel max gain    | 1/10 fixed point, 0.0dB-18.0dB             | x                        |
-| 0056     | AN 2 autolevel headroom    | 1/10 fixed point, 3.0dB-12.0dB             | x                        |
-| 0057     | AN 2 autolevel rise time   | 1/10 fixed point, 0.1-9.9                  | x                        |
-| ---      | ---                        | ---                                        |                          |
-| 0060     | AN3 mute                   | 0=off 1=on                                 | x                        |
-| 0061     | AN3 fx send                | 1/10 fixed point, -65.0dB-0.0dB            | x                        |
-| 0062     | AN3 stereo                 | 0=off 1=on                                 | x                        |
-| 0063     | AN3 record                 | 0=off 1=on                                 | x                        |
-| 0064     | AN3 Channel Name?          | All chennels set to 0xa                    | x                        |
-| 0065     | AN3 play channel           | 0=off 1=1/2 2=2/3 ... 79=79/80             | x                        |
-| 0066     | AN3 width                  | 1/100 fixed point, -1.00-1.00              | -1=ff9c,0=0000,+1=0064   |
-| 0067     | AN3 msproc                 | 0=off 1=on                                 | x                        |
-| 0068     | AN3 phase invert           | 0=off 1=on                                 | x                        |
-| 0069     | AN3 gain                   | 1/10 fixed point, 0.0dB-12.0dB             | x                        |
-| 006A     | AN3 reflevel               | 0=+13 dBu 1=+19dBu                         | x                        |
-| 006D     | AN3 low cut enabled        | 0=off 1=on                                 | x                        |
-| 006E     | AN3 low cut freq           | 20Hz-500Hz                                 | x                        |
-| 006F     | AN3 low cut slope          | 0=6dB/oct 1=12dB/oct 2=18dB/oct 3=24dB/oct | x                        |
-| 0070     | AN3 eq enabled             | 0=off 1=on                                 | x                        |
-| 0071     | AN3 eq band 1 type         | 0=Peak 1=Low Shelf 2=High Pass 3=Low Pass  | x                        |
-| 0072     | AN3 eq band 1 gain         | 1/10 fixed point, -20.0dB-20.0dB           | x                        |
-| 0073     | AN3 eq band 1 freq         | 20Hz-20000Hz                               | x                        |
-| 0074     | AN3 eq band 1 q            | 1/10 fixed point, 0.4-9.9                  | x                        |
-| 0075     | AN3 eq band 2 gain         | 1/10 fixed point, -20.0dB-20.0dB           | x                        |
-| 0076     | AN3 eq band 2 freq         | 20Hz-20000Hz                               | x                        |
-| 0077     | AN3 eq band 2 q            | 1/10 fixed point, 0.4-9.9                  | x                        |
-| 0078     | AN3 eq band 3 type         | 0=Peak 1=High Shelf 2=Low Pass 3=High Pass | x                        |
-| 0079     | AN3 eq band 3 gain         | 1/10 fixed point, -20.0dB-20.0dB           | x                        |
-| 007A     | AN3 eq band 3 freq         | 20Hz-20000Hz                               | x                        |
-| 007B     | AN3 eq band 3 q            | 1/10 fixed point, 0.4-9.9                  | x                        |
-| 007C     | AN3 dynamics enabled       | 0=off 1=on                                 | x                        |
-| 007D     | AN3 dynamics gain          | 1/10 fixed point, -30.0dB-30.0dB           | x                        |
-| 007E     | AN3 dynamics attack        | 0-200                                      | x                        |
-| 007F     | AN3 dynamics release       | 100-999                                    | x                        |
-| 0080     | AN3 dynamics comp. thres.  | 1/10 fixed point, -60.0dB-0.0dB            | x                        |
-| 0081     | AN3 dynamics comp. ratio   | 1/10 fixed point, 1.0-10.0                 | x                        |
-| 0082     | AN3 dynamics exp. thres.   | 1/10 fixed point, -99.0dB--20.0dB          | x                        |
-| 0083     | AN3 dynamics exp. ratio    | 1/10 fixed point, 1.0-10.0                 | x                        |
-| 0084     | AN3 autolevel enabled      | 0=off 1=on                                 | x                        |
-| 0085     | AN3 autolevel max gain     | 1/10 fixed point, 0.0dB-18.0dB             | x                        |
-| 0086     | AN3 autolevel headroom     | 1/10 fixed point, 3.0dB-12.0dB             | x                        |
-| 0087     | AN3 autolevel rise time    | 1/10 fixed point, 0.1-9.9                  | x                        |
-| ---      | ---                        | ---                                        |                          |
-| 0090     | AN 4                       |                                            |                          |
-| 00C0     | AN 5                       |                                            |                          |
-| 00F0     | AN 6                       |                                            |                          |
-| 0120     | AN 7                       |                                            |                          |
-| 0150     | AN 8                       |                                            |                          |
-| ---      | ---                        | ---                                        |                          |
-| 0180     | Mic/inst 9 mute            | 0=off 1=on                                 | x                        |
-| 018A     | Mic 9 48v                  | 0=off 1=on                                 | x                        |
-| 018B     | Mic 9 hi-z                 | 0=off 1=on                                 | x                        |
-| 018C     | Mic 9 autoset              | 0=off 1=on                                 | x                        |
-| ---      | ---                        | ---                                        |                          |
-| 01B0     | Mic/inst 10 mute           | 0=off 1=on                                 | x                        |
-| 01BA     | Mic 10 48v                 | 0=off 1=on                                 | x                        |
-| 01BB     | Mic 10 hi-z                | 0=off 1=on                                 | x                        |
-| 01BC     | Mic 10 autoset             | 0=off 1=on                                 | x                        |
-| ---      | ---                        | ---                                        |                          |
-| 01E0     | Mic/inst 11 mute           | 0=off 1=on                                 | x                        |
-| 01EA     | Mic 11 48v                 | 0=off 1=on                                 | x                        |
-| 01EB     | Mic 11 hi-z                | 0=off 1=on                                 | x                        |
-| 01EC     | Mic 11 autoset             | 0=off 1=on                                 | x                        |
-| ---      | ---                        | ---                                        |                          |
-| 0210     | Mic/inst 12 mute           | 0=off 1=on                                 | x                        |
-| 021A     | Mic 12 48v                 | 0=off 1=on                                 | x                        |
-| 021B     | Mic 12 hi-z                | 0=off 1=on                                 | x                        |
-| 021C     | Mic 12 autoset             | 0=off 1=on                                 | x                        |
-| ---      | ---                        | ---                                        |                          |
-| 0240     | AES L                      |                                            |                          |
-| 0270     | AES R                      |                                            |                          |
-| 02A0     | ADAT 1                     |                                            |                          |
-| 02D0     | ADAT 2                     |                                            |                          |
-| 0300     | ADAT 3                     |                                            |                          |
-| 0330     | ADAT 4                     |                                            |                          |
-| 0360     | ADAT 5                     |                                            |                          |
-| 0390     | ADAT 6                     |                                            |                          |
-| 03C0     | ADAT 7                     |                                            |                          |
-| 03F0     | ADAT 8                     |                                            |                          |
-| 0420     | ADAT 9                     |                                            |                          |
-| 0450     | ADAT 10                    |                                            |                          |
-| 0480     | ADAT 11                    |                                            |                          |
-| 04B0     | ADAT 12                    |                                            |                          |
-| 04E0     | ADAT 13                    |                                            |                          |
-| 0510     | ADAT 14                    |                                            |                          |
-| 0540     | ADAT 15                    |                                            |                          |
-| 0570     | ADAT 16                    |                                            |                          |
-| 05A0     | MA 1                       |                                            |                          |
-| 05D0     | MA 2                       |                                            |                          |
-| 0600     | MA 3                       |                                            |                          |
-| 0630     | MA 4                       |                                            |                          |
-| 0660     | MA 5                       |                                            |                          |
-| 0690     | MA 6                       |                                            |                          |
-| 06C0     | MA 7                       |                                            |                          |
-| 06F0     | MA 8                       |                                            |                          |
-| 0720     | MA 9                       |                                            |                          |
-| 0750     | MA 10                      |                                            |                          |
-| 0780     | MA 11                      |                                            |                          |
-| 07B0     | MA 12                      |                                            |                          |
-| 07E0     | MA 13                      |                                            |                          |
-| 0810     | MA 14                      |                                            |                          |
-| 0840     | MA 15                      |                                            |                          |
-| 0870     | MA 16                      |                                            |                          |
-| 08A0     | MA 17                      |                                            |                          |
-| 08D0     | MA 18                      |                                            |                          |
-| 0900     | MA 19                      |                                            |                          |
-| 0930     | MA 20                      |                                            |                          |
-| 0960     | MA 21                      |                                            |                          |
-| 0990     | MA 22                      |                                            |                          |
-| 09C0     | MA 23                      |                                            |                          |
-| 09F0     | MA 24                      |                                            |                          |
-| 0A20     | MA 25                      |                                            |                          |
-| 0A50     | MA 26                      |                                            |                          |
-| 0A80     | MA 27                      |                                            |                          |
-| 0AB0     | MA 28                      |                                            |                          |
-| 0AE0     | MA 29                      |                                            |                          |
-| 0B10     | MA 30                      |                                            |                          |
-| 0B40     | MA 31                      |                                            |                          |
-| 0B70     | MA 32                      |                                            |                          |
-| 0BA0     | MA 33                      |                                            |                          |
-| 0BD0     | MA 34                      |                                            |                          |
-| 0C00     | MA 35                      |                                            |                          |
-| 0C30     | MA 36                      |                                            |                          |
-| 0C60     | MA 37                      |                                            |                          |
-| 0C90     | MA 38                      |                                            |                          |
-| 0CC0     | MA 39                      |                                            |                          |
-| 0CF0     | MA 40                      |                                            |                          |
-| 0D20     | MA 41                      |                                            |                          |
-| 0D50     | MA 42                      |                                            |                          |
-| 0D80     | MA 43                      |                                            |                          |
-| 0DB0     | MA 44                      |                                            |                          |
-| 0DE0     | MA 45                      |                                            |                          |
-| 0E10     | MA 46                      |                                            |                          |
-| 0E40     | MA 47                      |                                            |                          |
-| 0E70     | MA 48                      |                                            |                          |
-| 0EA0     | MA 49                      |                                            |                          |
-| 0ED0     | MA 50                      |                                            |                          |
-| 0F00     | MA 51                      |                                            |                          |
-| 0F30     | MA 52                      |                                            |                          |
-| 0F60     | MA 53                      |                                            |                          |
-| 0F90     | MA 54                      |                                            |                          |
-| 0FC0     | MA 55                      |                                            |                          |
-| 0FF0     | MA 56                      |                                            |                          |
-| 1020     | MA 57                      |                                            |                          |
-| 1050     | MA 58                      |                                            |                          |
-| 1080     | MA 59                      |                                            |                          |
-| 10B0     | MA 60                      |                                            |                          |
-| 10E0     | MA 61                      |                                            |                          |
-| 1110     | MA 62                      |                                            |                          |
-| 1140     | MA 63                      |                                            |                          |
-| 1170     | MA 64                      |                                            |                          |
+| Register    | Description                | Details                                    | Notes (x=verified)        |
+| ----------- | -------------------------- | ------------------------------------------ | ------------------------- |
+| 0000        | AN 1 mute                  | 0=off 1=on                                 | x                         |
+| 0001        | AN 1 fx send               | 1/10 fixed point, -65.0dB-0.0dB            | x                         |
+| 0002        | AN 1 stereo                | 0=off 1=on                                 | x                         |
+| 0003        | AN 1 record                | 0=off 1=on                                 | x                         |
+| 0004        | AN 1 Channel Name?         | All channels set to 0xa                    | x                         |
+| 0005        | AN 1 play channel          | 0=off 1=1/2 2=2/3 ... 79=79/80             | x                         |
+| 0006        | AN 1 width                 | 1/100 fixed point, -1.00-1.00              | -1=ff9c,0=0000,+1=0064 x  |
+| 0007        | AN 1 msproc                | 0=off 1=on                                 | x                         |
+| 0008        | AN 1 phase invert          | 0=off 1=on                                 | x                         |
+| 0009        | AN 1 gain                  | 1/10 fixed point, 0.0dB-12.0dB             | x                         |
+| 000A        | AN 1 reflevel              | 0=+13 dBu 1=+19dBu                         | x                         |
+| 000D        | AN 1 low cut enabled       | 0=off 1=on                                 | x                         |
+| 000E        | AN 1 low cut freq          | 20Hz-500Hz                                 | x                         |
+| 000F        | AN 1 low cut slope         | 0=6dB/oct 1=12dB/oct 2=18dB/oct 3=24dB/oct | x                         |
+| 0010        | AN 1 eq enabled            | 0=off 1=on                                 | x                         |
+| 0011        | AN 1 eq band 1 type        | 0=Peak 1=Low Shelf 2=High Pass 3=Low Pass  | x                         |
+| 0012        | AN 1 eq band 1 gain        | 1/10 fixed point, -20.0dB-20.0dB           | x                         |
+| 0013        | AN 1 eq band 1 freq        | 20Hz-20000Hz                               | x                         |
+| 0014        | AN 1 eq band 1 q           | 1/10 fixed point, 0.4-9.9                  | x                         |
+| 0015        | AN 1 eq band 2 gain        | 1/10 fixed point, -20.0dB-20.0dB           | x                         |
+| 0016        | AN 1 eq band 2 freq        | 20Hz-20000Hz                               | x                         |
+| 0017        | AN 1 eq band 2 q           | 1/10 fixed point, 0.4-9.9                  | x                         |
+| 0018        | AN 1 eq band 3 type        | 0=Peak 1=High Shelf 2=Low Pass 3=High Pass | x                         |
+| 0019        | AN 1 eq band 3 gain        | 1/10 fixed point, -20.0dB-20.0dB           | x                         |
+| 001A        | AN 1 eq band 3 freq        | 20Hz-20000Hz                               | x                         |
+| 001B        | AN 1 eq band 3 q           | 1/10 fixed point, 0.4-9.9                  | x                         |
+| 001C        | AN 1 dynamics enabled      | 0=off 1=on                                 | x                         |
+| 001D        | AN 1 dynamics gain         | 1/10 fixed point, -30.0dB-30.0dB           | x                         |
+| 001E        | AN 1 dynamics attack       | 0-200                                      | x                         |
+| 001F        | AN 1 dynamics release      | 100-999                                    | x                         |
+| 0020        | AN 1 dynamics comp. thres. | 1/10 fixed point, -60.0dB-0.0dB            | x                         |
+| 0021        | AN 1 dynamics comp. ratio  | 1/10 fixed point, 1.0-10.0                 | x                         |
+| 0022        | AN 1 dynamics exp. thres.  | 1/10 fixed point, -99.0dB--20.0dB          | x                         |
+| 0023        | AN 1 dynamics exp. ratio   | 1/10 fixed point, 1.0-10.0                 | x                         |
+| 0024        | AN 1 autolevel enabled     | 0=off 1=on                                 | x                         |
+| 0025        | AN 1 autolevel max gain    | 1/10 fixed point, 0.0dB-18.0dB             | x                         |
+| 0026        | AN 1 autolevel headroom    | 1/10 fixed point, 3.0dB-12.0dB             | x                         |
+| 0027        | AN 1 autolevel rise time   | 1/10 fixed point, 0.1-9.9                  | x                         |
+| 0028 - 002F | ?                          | -                                          | 8 Regs UNKNOWN            |
+| 0030        | AN 2 mute                  | 0=off 1=on                                 | 0x30(48) Regs per Channel |
+| 0031        | AN 2 fx send               | 1/10 fixed point, -65.0dB-0.0dB            | x                         |
+| 0032        | AN 2 stereo                | 0=off 1=on                                 | x                         |
+| 0033        | AN 2 record                | 0=off 1=on                                 | x                         |
+| 0034        | AN 2 Channel Name?         | All chennels set to 0xa                    | x                         |
+| 0035        | AN 2 play channel          | 0=off 1=1/2 2=2/3 ... 79=79/80             | x                         |
+| 0036        | AN 2 width                 | 1/100 fixed point, -1.00-1.00              | -=ff9c,0=0000,+1=0064 x   |
+| 0037        | AN 2 msproc                | 0=off 1=on                                 | x                         |
+| 0038        | AN 2 phase invert          | 0=off 1=on                                 | x                         |
+| 0039        | AN 2 gain                  | 1/10 fixed point, 0.0dB-12.0dB             | x                         |
+| 003A        | AN 2 reflevel              | 0=+13 dBu 1=+19dBu                         | x                         |
+| 003D        | AN 2 low cut enabled       | 0=off 1=on                                 | x                         |
+| 003E        | AN 2 low cut freq          | 20Hz-500Hz                                 | x                         |
+| 003F        | AN 2 low cut slope         | 0=6dB/oct 1=12dB/oct 2=18dB/oct 3=24dB/oct | x                         |
+| 0040        | AN 2 eq enabled            | 0=off 1=on                                 | x                         |
+| 0041        | AN 2 eq band 1 type        | 0=Peak 1=Low Shelf 2=High Pass 3=Low Pass  | x                         |
+| 0042        | AN 2 eq band 1 gain        | 1/10 fixed point, -20.0dB-20.0dB           | x                         |
+| 0043        | AN 2 eq band 1 freq        | 20Hz-20000Hz                               | x                         |
+| 0044        | AN 2 eq band 1 q           | 1/10 fixed point, 0.4-9.9                  | x                         |
+| 0045        | AN 2 eq band 2 gain        | 1/10 fixed point, -20.0dB-20.0dB           | x                         |
+| 0046        | AN 2 eq band 2 freq        | 20Hz-20000Hz                               | x                         |
+| 0047        | AN 2 eq band 2 q           | 1/10 fixed point, 0.4-9.9                  | x                         |
+| 0048        | AN 2 eq band 3 type        | 0=Peak 1=High Shelf 2=Low Pass 3=High Pass | x                         |
+| 0049        | AN 2 eq band 3 gain        | 1/10 fixed point, -20.0dB-20.0dB           | x                         |
+| 004A        | AN 2 eq band 3 freq        | 20Hz-20000Hz                               | x                         |
+| 004B        | AN 2 eq band 3 q           | 1/10 fixed point, 0.4-9.9                  | x                         |
+| 004C        | AN 2 dynamics enabled      | 0=off 1=on                                 | x                         |
+| 004D        | AN 2 dynamics gain         | 1/10 fixed point, -30.0dB-30.0dB           | x                         |
+| 004E        | AN 2 dynamics attack       | 0-200                                      | x                         |
+| 004F        | AN 2 dynamics release      | 100-999                                    | x                         |
+| 0050        | AN 2 dynamics comp. thres. | 1/10 fixed point, -60.0dB-0.0dB            | x                         |
+| 0051        | AN 2 dynamics comp. ratio  | 1/10 fixed point, 1.0-10.0                 | x                         |
+| 0052        | AN 2 dynamics exp. thres.  | 1/10 fixed point, -99.0dB--20.0dB          | x                         |
+| 0053        | AN 2 dynamics exp. ratio   | 1/10 fixed point, 1.0-10.0                 | x                         |
+| 0054        | AN 2 autolevel enabled     | 0=off 1=on                                 | x                         |
+| 0055        | AN 2 autolevel max gain    | 1/10 fixed point, 0.0dB-18.0dB             | x                         |
+| 0056        | AN 2 autolevel headroom    | 1/10 fixed point, 3.0dB-12.0dB             | x                         |
+| 0057        | AN 2 autolevel rise time   | 1/10 fixed point, 0.1-9.9                  | x                         |
+| ---         | ---                        | ---                                        |                           |
+| 0060        | AN3 mute                   | 0=off 1=on                                 | x                         |
+| 0061        | AN3 fx send                | 1/10 fixed point, -65.0dB-0.0dB            | x                         |
+| 0062        | AN3 stereo                 | 0=off 1=on                                 | x                         |
+| 0063        | AN3 record                 | 0=off 1=on                                 | x                         |
+| 0064        | AN3 Channel Name?          | All chennels set to 0xa                    | x                         |
+| 0065        | AN3 play channel           | 0=off 1=1/2 2=2/3 ... 79=79/80             | x                         |
+| 0066        | AN3 width                  | 1/100 fixed point, -1.00-1.00              | -1=ff9c,0=0000,+1=0064    |
+| 0067        | AN3 msproc                 | 0=off 1=on                                 | x                         |
+| 0068        | AN3 phase invert           | 0=off 1=on                                 | x                         |
+| 0069        | AN3 gain                   | 1/10 fixed point, 0.0dB-12.0dB             | x                         |
+| 006A        | AN3 reflevel               | 0=+13 dBu 1=+19dBu                         | x                         |
+| 006D        | AN3 low cut enabled        | 0=off 1=on                                 | x                         |
+| 006E        | AN3 low cut freq           | 20Hz-500Hz                                 | x                         |
+| 006F        | AN3 low cut slope          | 0=6dB/oct 1=12dB/oct 2=18dB/oct 3=24dB/oct | x                         |
+| 0070        | AN3 eq enabled             | 0=off 1=on                                 | x                         |
+| 0071        | AN3 eq band 1 type         | 0=Peak 1=Low Shelf 2=High Pass 3=Low Pass  | x                         |
+| 0072        | AN3 eq band 1 gain         | 1/10 fixed point, -20.0dB-20.0dB           | x                         |
+| 0073        | AN3 eq band 1 freq         | 20Hz-20000Hz                               | x                         |
+| 0074        | AN3 eq band 1 q            | 1/10 fixed point, 0.4-9.9                  | x                         |
+| 0075        | AN3 eq band 2 gain         | 1/10 fixed point, -20.0dB-20.0dB           | x                         |
+| 0076        | AN3 eq band 2 freq         | 20Hz-20000Hz                               | x                         |
+| 0077        | AN3 eq band 2 q            | 1/10 fixed point, 0.4-9.9                  | x                         |
+| 0078        | AN3 eq band 3 type         | 0=Peak 1=High Shelf 2=Low Pass 3=High Pass | x                         |
+| 0079        | AN3 eq band 3 gain         | 1/10 fixed point, -20.0dB-20.0dB           | x                         |
+| 007A        | AN3 eq band 3 freq         | 20Hz-20000Hz                               | x                         |
+| 007B        | AN3 eq band 3 q            | 1/10 fixed point, 0.4-9.9                  | x                         |
+| 007C        | AN3 dynamics enabled       | 0=off 1=on                                 | x                         |
+| 007D        | AN3 dynamics gain          | 1/10 fixed point, -30.0dB-30.0dB           | x                         |
+| 007E        | AN3 dynamics attack        | 0-200                                      | x                         |
+| 007F        | AN3 dynamics release       | 100-999                                    | x                         |
+| 0080        | AN3 dynamics comp. thres.  | 1/10 fixed point, -60.0dB-0.0dB            | x                         |
+| 0081        | AN3 dynamics comp. ratio   | 1/10 fixed point, 1.0-10.0                 | x                         |
+| 0082        | AN3 dynamics exp. thres.   | 1/10 fixed point, -99.0dB--20.0dB          | x                         |
+| 0083        | AN3 dynamics exp. ratio    | 1/10 fixed point, 1.0-10.0                 | x                         |
+| 0084        | AN3 autolevel enabled      | 0=off 1=on                                 | x                         |
+| 0085        | AN3 autolevel max gain     | 1/10 fixed point, 0.0dB-18.0dB             | x                         |
+| 0086        | AN3 autolevel headroom     | 1/10 fixed point, 3.0dB-12.0dB             | x                         |
+| 0087        | AN3 autolevel rise time    | 1/10 fixed point, 0.1-9.9                  | x                         |
+| ---         | ---                        | ---                                        |                           |
+| 0090        | AN 4                       |                                            |                           |
+| 00C0        | AN 5                       |                                            |                           |
+| 00F0        | AN 6                       |                                            |                           |
+| 0120        | AN 7                       |                                            |                           |
+| 0150        | AN 8                       |                                            |                           |
+| ---         | ---                        | ---                                        |                           |
+| 0180        | Mic/inst 9 mute            | 0=off 1=on                                 | x                         |
+| 018A        | Mic 9 48v                  | 0=off 1=on                                 | x                         |
+| 018B        | Mic 9 hi-z                 | 0=off 1=on                                 | x                         |
+| 018C        | Mic 9 autoset              | 0=off 1=on                                 | x                         |
+| ---         | ---                        | ---                                        |                           |
+| 01B0        | Mic/inst 10 mute           | 0=off 1=on                                 | x                         |
+| 01BA        | Mic 10 48v                 | 0=off 1=on                                 | x                         |
+| 01BB        | Mic 10 hi-z                | 0=off 1=on                                 | x                         |
+| 01BC        | Mic 10 autoset             | 0=off 1=on                                 | x                         |
+| ---         | ---                        | ---                                        |                           |
+| 01E0        | Mic/inst 11 mute           | 0=off 1=on                                 | x                         |
+| 01EA        | Mic 11 48v                 | 0=off 1=on                                 | x                         |
+| 01EB        | Mic 11 hi-z                | 0=off 1=on                                 | x                         |
+| 01EC        | Mic 11 autoset             | 0=off 1=on                                 | x                         |
+| ---         | ---                        | ---                                        |                           |
+| 0210        | Mic/inst 12 mute           | 0=off 1=on                                 | x                         |
+| 021A        | Mic 12 48v                 | 0=off 1=on                                 | x                         |
+| 021B        | Mic 12 hi-z                | 0=off 1=on                                 | x                         |
+| 021C        | Mic 12 autoset             | 0=off 1=on                                 | x                         |
+| ---         | ---                        | ---                                        |                           |
+| 0240        | AES L                      |                                            |                           |
+| 0270        | AES R                      |                                            |                           |
+| 02A0        | ADAT 1                     |                                            |                           |
+| 02D0        | ADAT 2                     |                                            |                           |
+| 0300        | ADAT 3                     |                                            |                           |
+| 0330        | ADAT 4                     |                                            |                           |
+| 0360        | ADAT 5                     |                                            |                           |
+| 0390        | ADAT 6                     |                                            |                           |
+| 03C0        | ADAT 7                     |                                            |                           |
+| 03F0        | ADAT 8                     |                                            |                           |
+| 0420        | ADAT 9                     |                                            |                           |
+| 0450        | ADAT 10                    |                                            |                           |
+| 0480        | ADAT 11                    |                                            |                           |
+| 04B0        | ADAT 12                    |                                            |                           |
+| 04E0        | ADAT 13                    |                                            |                           |
+| 0510        | ADAT 14                    |                                            |                           |
+| 0540        | ADAT 15                    |                                            |                           |
+| 0570        | ADAT 16                    |                                            |                           |
+| 05A0        | MA 1                       |                                            |                           |
+| 05D0        | MA 2                       |                                            |                           |
+| 0600        | MA 3                       |                                            |                           |
+| 0630        | MA 4                       |                                            |                           |
+| 0660        | MA 5                       |                                            |                           |
+| 0690        | MA 6                       |                                            |                           |
+| 06C0        | MA 7                       |                                            |                           |
+| 06F0        | MA 8                       |                                            |                           |
+| 0720        | MA 9                       |                                            |                           |
+| 0750        | MA 10                      |                                            |                           |
+| 0780        | MA 11                      |                                            |                           |
+| 07B0        | MA 12                      |                                            |                           |
+| 07E0        | MA 13                      |                                            |                           |
+| 0810        | MA 14                      |                                            |                           |
+| 0840        | MA 15                      |                                            |                           |
+| 0870        | MA 16                      |                                            |                           |
+| 08A0        | MA 17                      |                                            |                           |
+| 08D0        | MA 18                      |                                            |                           |
+| 0900        | MA 19                      |                                            |                           |
+| 0930        | MA 20                      |                                            |                           |
+| 0960        | MA 21                      |                                            |                           |
+| 0990        | MA 22                      |                                            |                           |
+| 09C0        | MA 23                      |                                            |                           |
+| 09F0        | MA 24                      |                                            |                           |
+| 0A20        | MA 25                      |                                            |                           |
+| 0A50        | MA 26                      |                                            |                           |
+| 0A80        | MA 27                      |                                            |                           |
+| 0AB0        | MA 28                      |                                            |                           |
+| 0AE0        | MA 29                      |                                            |                           |
+| 0B10        | MA 30                      |                                            |                           |
+| 0B40        | MA 31                      |                                            |                           |
+| 0B70        | MA 32                      |                                            |                           |
+| 0BA0        | MA 33                      |                                            |                           |
+| 0BD0        | MA 34                      |                                            |                           |
+| 0C00        | MA 35                      |                                            |                           |
+| 0C30        | MA 36                      |                                            |                           |
+| 0C60        | MA 37                      |                                            |                           |
+| 0C90        | MA 38                      |                                            |                           |
+| 0CC0        | MA 39                      |                                            |                           |
+| 0CF0        | MA 40                      |                                            |                           |
+| 0D20        | MA 41                      |                                            |                           |
+| 0D50        | MA 42                      |                                            |                           |
+| 0D80        | MA 43                      |                                            |                           |
+| 0DB0        | MA 44                      |                                            |                           |
+| 0DE0        | MA 45                      |                                            |                           |
+| 0E10        | MA 46                      |                                            |                           |
+| 0E40        | MA 47                      |                                            |                           |
+| 0E70        | MA 48                      |                                            |                           |
+| 0EA0        | MA 49                      |                                            |                           |
+| 0ED0        | MA 50                      |                                            |                           |
+| 0F00        | MA 51                      |                                            |                           |
+| 0F30        | MA 52                      |                                            |                           |
+| 0F60        | MA 53                      |                                            |                           |
+| 0F90        | MA 54                      |                                            |                           |
+| 0FC0        | MA 55                      |                                            |                           |
+| 0FF0        | MA 56                      |                                            |                           |
+| 1020        | MA 57                      |                                            |                           |
+| 1050        | MA 58                      |                                            |                           |
+| 1080        | MA 59                      |                                            |                           |
+| 10B0        | MA 60                      |                                            |                           |
+| 10E0        | MA 61                      |                                            |                           |
+| 1110        | MA 62                      |                                            |                           |
+| 1140        | MA 63                      |                                            |                           |
+| 1170        | MA 64                      |                                            |                           |
 
 ### Outputs
 
-| Register | Description                | Details                                    | Notes (x=verified) |
-| -------- | -------------------------- | ------------------------------------------ | ------------------ |
-| 11A0     | AN 1 volume                | 1/10 fixed point, -65.0dB-6.0dB            | x **(fixed)**      |
-| 11A1     | AN 1 balance               | -100-100                                   | x **(fixed)**      |
-| 11A2     | AN 1 mute                  | 0=off 1=on                                 | x **(fixed)**      |
-| 11A3     | AN 1 fx return             | 1/10 fixed point, -65.0dB-0.0dB            | x **(fixed)**      |
-| 11A4     | AN 1 stereo                | 0=off 1=on                                 | x **(fixed)**      |
-| 11A5     | AN 1 record                | 0=off 1=on                                 | x **(fixed)**      |
-| 11A6     | AN 1 Channel Name?         |                                            |                    |
-| 11A7     | AN 1 play channel          | 0=off 1=1/2 2=2/3 ... 59=59/60             | x **(fixed)**      |
-| 11A8     | AN 1 phase invert          | 0=off 1=invert                             | x **(fixed)**      |
-| 11A9     | AN 1 level                 | 0=-10dBV, 1=+4dBu, 2=Hi Gain 3=+24dBu      | x **(fixed)**      |
-| 11AA     | AN 1 crossfeed             | 0=off, 1-5                                 | x **(fixed)**      |
-| 11AB     | AN 1 volume cal.           | 1/100 fixed point, -24.00dB-3.00dB         | x **(fixed)**      |
-| 11AD     | AN 1 low cut enabled       | 0=off 1=on                                 | x **(fixed)**      |
-| 11AE     | AN 1 low cut freq          | 20Hz-500Hz                                 | x **(fixed)**      |
-| 11AF     | AN 1 low cut slope         | 0=6dB/oct 1=12dB/oct 2=18dB/oct 3=24dB/oct | x **(fixed)**      |
-| 11B0     | AN 1 eq enabled            | 0=off 1=on                                 | x **(fixed)**      |
-| 11B1     | AN 1 eq band 1 type        | 0=Peak 1=Low Shelf 2=High Pass 3=Low Pass  | x **(fixed)**      |
-| 11B2     | AN 1 eq band 1 gain        | 1/10 fixed point, -20.0dB-20.0dB           | x **(fixed)**      |
-| 11B3     | AN 1 eq band 1 freq        | 20Hz-20000Hz                               | x **(fixed)**      |
-| 11B4     | AN 1 eq band 1 q           | 1/10 fixed point, 0.4-9.9                  | x **(fixed)**      |
-| 11B5     | AN 1 eq band 2 gain        | 1/10 fixed point, -20.0dB-20.0dB           | x **(fixed)**      |
-| 11B6     | AN 1 eq band 2 freq        | 20Hz-20000Hz                               | x **(fixed)**      |
-| 11B7     | AN 1 eq band 2 q           | 1/10 fixed point, 0.4-9.9                  | x **(fixed)**      |
-| 11B8     | AN 1 eq band 3 type        | 0=Peak 1=High Shelf 2=Low Pass 3=High Pass | x **(fixed)**      |
-| 11B9     | AN 1 eq band 3 gain        | 1/10 fixed point, -20.0dB-20.0dB           | x **(fixed)**      |
-| 11BA     | AN 1 eq band 3 freq        | 20Hz-20000Hz                               | x **(fixed)**      |
-| 11BB     | AN 1 eq band 3 q           | 1/10 fixed point, 0.4-9.9                  | x **(fixed)**      |
-| 11BC     | AN 1 dynamics enabled      | 0=off 1=on                                 | x **(fixed)**      |
-| 11BD     | AN 1 dynamics gain         | 1/10 fixed point, -30.0dB-30.0dB           | x **(fixed)**      |
-| 11BE     | AN 1 dynamics attack       | 0-200                                      | x **(fixed)**      |
-| 11BF     | AN 1 dynamics release      | 100-999                                    | x **(fixed)**      |
-| 11C0     | AN 1 dynamics comp. thres. | 1/10 fixed point, -60.0dB-0.0dB            | x **(fixed)**      |
-| 11C1     | AN 1 dynamics comp. ratio  | 1/10 fixed point, 1.0-10.0                 | x **(fixed)**      |
-| 11C2     | AN 1 dynamics exp. thres.  | 1/10 fixed point, -99.0dB--20.0dB          | x **(fixed)**      |
-| 11C3     | AN 1 dynamics exp. ratio   | 1/10 fixed point, 1.0-10.0                 | x **(fixed)**      |
-| 11C4     | AN 1 autolevel enabled     | 0=off 1=on                                 | x **(fixed)**      |
-| 11C5     | AN 1 autolevel max gain    | 1/10 fixed point, 0.0dB-18.0dB             | x **(fixed)**      |
-| 11C6     | AN 1 autolevel headroom    | 1/10 fixed point, 3.0dB-12.0dB             | x **(fixed)**      |
-| 11C7     | AN 1 autolevel rise time   | 1/10 fixed point, 0.1-9.9                  | x **(fixed)**      |
-| 11D0     | AN 2 volume                | 1/10 fixed point, -65.0-6.0                | x                  |
-| ...      | ...                        | ...                                        |                    |
-| 1200     | AN 3                       |                                            |                    |
-| 1230     | AN 4                       |                                            |                    |
-| 1260     | AN 5                       |                                            |                    |
-| 1290     | AN 6                       |                                            |                    |
-| 12C0     | AN 7                       |                                            |                    |
-| 12F0     | AN 8                       |                                            |                    |
-| 1320     | PH 9                       |                                            |                    |
-| 1350     | PH 10                      |                                            |                    |
-| 1380     | PH 11                      |                                            |                    |
-| 13B0     | PH 12                      |                                            |                    |
-| 13E0     | AES L                      |                                            |                    |
-| 1410     | AES R                      |                                            |                    |
-| 1440     | ADAT 1                     |                                            |                    |
-| 1470     | ADAT 2                     |                                            |                    |
-| 14A0     | ADAT 3                     |                                            |                    |
-| 14D0     | ADAT 4                     |                                            |                    |
-| 1500     | ADAT 5                     |                                            |                    |
-| 1530     | ADAT 6                     |                                            |                    |
-| 1560     | ADAT 7                     |                                            |                    |
-| 1590     | ADAT 8                     |                                            |                    |
-| 15C0     | ADAT 9                     |                                            |                    |
-| 15F0     | ADAT 10                    |                                            |                    |
-| 1620     | ADAT 11                    |                                            |                    |
-| 1650     | ADAT 12                    |                                            |                    |
-| 1680     | ADAT 13                    |                                            |                    |
-| 16B0     | ADAT 14                    |                                            |                    |
-| 16E0     | ADAT 15                    |                                            |                    |
-| 1710     | ADAT 16                    |                                            |                    |
-| 1740     | MA 1                       |                                            |                    |
-| 1770     | MA 2                       |                                            |                    |
-| 17A0     | MA 3                       |                                            |                    |
-| 17D0     | MA 4                       |                                            |                    |
-| 1800     | MA 5                       |                                            |                    |
-| 1830     | MA 6                       |                                            |                    |
-| 1860     | MA 7                       |                                            |                    |
-| 1890     | MA 8                       |                                            |                    |
-| 18C0     | MA 9                       |                                            |                    |
-| 18F0     | MA 10                      |                                            |                    |
-| 1920     | MA 11                      |                                            |                    |
-| 1950     | MA 12                      |                                            |                    |
-| 1980     | MA 13                      |                                            |                    |
-| 19B0     | MA 14                      |                                            |                    |
-| 19E0     | MA 15                      |                                            |                    |
-| 1A10     | MA 16                      |                                            |                    |
-| 1A40     | MA 17                      |                                            |                    |
-| 1A70     | MA 18                      |                                            |                    |
-| 1AA0     | MA 19                      |                                            |                    |
-| 1AD0     | MA 20                      |                                            |                    |
-| 1B00     | MA 21                      |                                            |                    |
-| 1B30     | MA 22                      |                                            |                    |
-| 1B60     | MA 23                      |                                            |                    |
-| 1B90     | MA 24                      |                                            |                    |
-| 1BC0     | MA 25                      |                                            |                    |
-| 1BF0     | MA 26                      |                                            |                    |
-| 1C20     | MA 27                      |                                            |                    |
-| 1C50     | MA 28                      |                                            |                    |
-| 1C80     | MA 29                      |                                            |                    |
-| 1CB0     | MA 30                      |                                            |                    |
-| 1CE0     | MA 31                      |                                            |                    |
-| 1D10     | MA 32                      |                                            |                    |
-| 1D40     | MA 33                      |                                            |                    |
-| 1D70     | MA 34                      |                                            |                    |
-| 1DA0     | MA 35                      |                                            |                    |
-| 1DD0     | MA 36                      |                                            |                    |
-| 1E00     | MA 37                      |                                            |                    |
-| 1E30     | MA 38                      |                                            |                    |
-| 1E60     | MA 39                      |                                            |                    |
-| 1E90     | MA 40                      |                                            |                    |
-| 1EC0     | MA 41                      |                                            |                    |
-| 1EF0     | MA 42                      |                                            |                    |
-| 1F20     | MA 43                      |                                            |                    |
-| 1F50     | MA 44                      |                                            |                    |
-| 1F80     | MA 45                      |                                            |                    |
-| 1FB0     | MA 46                      |                                            |                    |
-| 1FE0     | MA 47                      |                                            |                    |
-| 2010     | MA 48                      |                                            |                    |
-| 2040     | MA 49                      |                                            |                    |
-| 2070     | MA 50                      |                                            |                    |
-| 20A0     | MA 51                      |                                            |                    |
-| 20D0     | MA 52                      |                                            |                    |
-| 2100     | MA 53                      |                                            |                    |
-| 2130     | MA 54                      |                                            |                    |
-| 2160     | MA 55                      |                                            |                    |
-| 2190     | MA 56                      |                                            |                    |
-| 21C0     | MA 57                      |                                            |                    |
-| 21F0     | MA 58                      |                                            |                    |
-| 2220     | MA 59                      |                                            |                    |
-| 2250     | MA 60                      |                                            |                    |
-| 2280     | MA 61                      |                                            |                    |
-| 22B0     | MA 62                      |                                            |                    |
-| 22E0     | MA 63                      |                                            | x **(fixed)**      |
-| 2310     | MA 64                      |                                            | x **(fixed)**      |
+| Register    | Description                | Details                                    | Notes (x=verified)        |
+| ----------- | -------------------------- | ------------------------------------------ | ------------------------- |
+| 11A0        | AN 1 volume                | 1/10 fixed point, -65.0dB-6.0dB            | x **(fixed)**             |
+| 11A1        | AN 1 balance               | -100-100                                   | x **(fixed)**             |
+| 11A2        | AN 1 mute                  | 0=off 1=on                                 | x **(fixed)**             |
+| 11A3        | AN 1 fx return             | 1/10 fixed point, -65.0dB-0.0dB            | x **(fixed)**             |
+| 11A4        | AN 1 stereo                | 0=off 1=on                                 | x **(fixed)**             |
+| 11A5        | AN 1 record                | 0=off 1=on                                 | x **(fixed)**             |
+| 11A6        | ?                          | ?                                          | 1 Reg UNKNOWN             |
+| 11A7        | AN 1 play channel          | 0=off 1=1/2 2=2/3 ... 59=59/60             | x **(fixed)**             |
+| 11A8        | AN 1 phase invert          | 0=off 1=invert                             | x **(fixed)**             |
+| 11A9        | AN 1 level                 | 0=-10dBV, 1=+4dBu, 2=Hi Gain 3=+24dBu      | x **(fixed)**             |
+| 11AA        | AN 1 crossfeed             | 0=off, 1-5                                 | x **(fixed)**             |
+| 11AB        | AN 1 volume cal.           | 1/100 fixed point, -24.00dB-3.00dB         | x **(fixed)**             |
+| 11AD        | AN 1 low cut enabled       | 0=off 1=on                                 | x **(fixed)**             |
+| 11AE        | AN 1 low cut freq          | 20Hz-500Hz                                 | x **(fixed)**             |
+| 11AF        | AN 1 low cut slope         | 0=6dB/oct 1=12dB/oct 2=18dB/oct 3=24dB/oct | x **(fixed)**             |
+| 11B0        | AN 1 eq enabled            | 0=off 1=on                                 | x **(fixed)**             |
+| 11B1        | AN 1 eq band 1 type        | 0=Peak 1=Low Shelf 2=High Pass 3=Low Pass  | x **(fixed)**             |
+| 11B2        | AN 1 eq band 1 gain        | 1/10 fixed point, -20.0dB-20.0dB           | x **(fixed)**             |
+| 11B3        | AN 1 eq band 1 freq        | 20Hz-20000Hz                               | x **(fixed)**             |
+| 11B4        | AN 1 eq band 1 q           | 1/10 fixed point, 0.4-9.9                  | x **(fixed)**             |
+| 11B5        | AN 1 eq band 2 gain        | 1/10 fixed point, -20.0dB-20.0dB           | x **(fixed)**             |
+| 11B6        | AN 1 eq band 2 freq        | 20Hz-20000Hz                               | x **(fixed)**             |
+| 11B7        | AN 1 eq band 2 q           | 1/10 fixed point, 0.4-9.9                  | x **(fixed)**             |
+| 11B8        | AN 1 eq band 3 type        | 0=Peak 1=High Shelf 2=Low Pass 3=High Pass | x **(fixed)**             |
+| 11B9        | AN 1 eq band 3 gain        | 1/10 fixed point, -20.0dB-20.0dB           | x **(fixed)**             |
+| 11BA        | AN 1 eq band 3 freq        | 20Hz-20000Hz                               | x **(fixed)**             |
+| 11BB        | AN 1 eq band 3 q           | 1/10 fixed point, 0.4-9.9                  | x **(fixed)**             |
+| 11BC        | AN 1 dynamics enabled      | 0=off 1=on                                 | x **(fixed)**             |
+| 11BD        | AN 1 dynamics gain         | 1/10 fixed point, -30.0dB-30.0dB           | x **(fixed)**             |
+| 11BE        | AN 1 dynamics attack       | 0-200                                      | x **(fixed)**             |
+| 11BF        | AN 1 dynamics release      | 100-999                                    | x **(fixed)**             |
+| 11C0        | AN 1 dynamics comp. thres. | 1/10 fixed point, -60.0dB-0.0dB            | x **(fixed)**             |
+| 11C1        | AN 1 dynamics comp. ratio  | 1/10 fixed point, 1.0-10.0                 | x **(fixed)**             |
+| 11C2        | AN 1 dynamics exp. thres.  | 1/10 fixed point, -99.0dB--20.0dB          | x **(fixed)**             |
+| 11C3        | AN 1 dynamics exp. ratio   | 1/10 fixed point, 1.0-10.0                 | x **(fixed)**             |
+| 11C4        | AN 1 autolevel enabled     | 0=off 1=on                                 | x **(fixed)**             |
+| 11C5        | AN 1 autolevel max gain    | 1/10 fixed point, 0.0dB-18.0dB             | x **(fixed)**             |
+| 11C6        | AN 1 autolevel headroom    | 1/10 fixed point, 3.0dB-12.0dB             | x **(fixed)**             |
+| 11C7        | AN 1 autolevel rise time   | 1/10 fixed point, 0.1-9.9                  | x **(fixed)**             |
+| 11C8 - 11CF | ?                          | ?                                          | 8 Regs UNKNOWN            |
+| 11D0        | AN 2 volume                | 1/10 fixed point, -65.0-6.0                | 0x30(48) Regs per Channel |
+| ...         | ...                        | ...                                        |                           |
+| 1200        | AN 3                       |                                            |                           |
+| 1230        | AN 4                       |                                            |                           |
+| 1260        | AN 5                       |                                            |                           |
+| 1290        | AN 6                       |                                            |                           |
+| 12C0        | AN 7                       |                                            |                           |
+| 12F0        | AN 8                       |                                            |                           |
+| 1320        | PH 9                       |                                            |                           |
+| 1350        | PH 10                      |                                            |                           |
+| 1380        | PH 11                      |                                            |                           |
+| 13B0        | PH 12                      |                                            |                           |
+| 13E0        | AES L                      |                                            |                           |
+| 1410        | AES R                      |                                            |                           |
+| 1440        | ADAT 1                     |                                            |                           |
+| 1470        | ADAT 2                     |                                            |                           |
+| 14A0        | ADAT 3                     |                                            |                           |
+| 14D0        | ADAT 4                     |                                            |                           |
+| 1500        | ADAT 5                     |                                            |                           |
+| 1530        | ADAT 6                     |                                            |                           |
+| 1560        | ADAT 7                     |                                            |                           |
+| 1590        | ADAT 8                     |                                            |                           |
+| 15C0        | ADAT 9                     |                                            |                           |
+| 15F0        | ADAT 10                    |                                            |                           |
+| 1620        | ADAT 11                    |                                            |                           |
+| 1650        | ADAT 12                    |                                            |                           |
+| 1680        | ADAT 13                    |                                            |                           |
+| 16B0        | ADAT 14                    |                                            |                           |
+| 16E0        | ADAT 15                    |                                            |                           |
+| 1710        | ADAT 16                    |                                            |                           |
+| 1740        | MA 1                       |                                            |                           |
+| 1770        | MA 2                       |                                            |                           |
+| 17A0        | MA 3                       |                                            |                           |
+| 17D0        | MA 4                       |                                            |                           |
+| 1800        | MA 5                       |                                            |                           |
+| 1830        | MA 6                       |                                            |                           |
+| 1860        | MA 7                       |                                            |                           |
+| 1890        | MA 8                       |                                            |                           |
+| 18C0        | MA 9                       |                                            |                           |
+| 18F0        | MA 10                      |                                            |                           |
+| 1920        | MA 11                      |                                            |                           |
+| 1950        | MA 12                      |                                            |                           |
+| 1980        | MA 13                      |                                            |                           |
+| 19B0        | MA 14                      |                                            |                           |
+| 19E0        | MA 15                      |                                            |                           |
+| 1A10        | MA 16                      |                                            |                           |
+| 1A40        | MA 17                      |                                            |                           |
+| 1A70        | MA 18                      |                                            |                           |
+| 1AA0        | MA 19                      |                                            |                           |
+| 1AD0        | MA 20                      |                                            |                           |
+| 1B00        | MA 21                      |                                            |                           |
+| 1B30        | MA 22                      |                                            |                           |
+| 1B60        | MA 23                      |                                            |                           |
+| 1B90        | MA 24                      |                                            |                           |
+| 1BC0        | MA 25                      |                                            |                           |
+| 1BF0        | MA 26                      |                                            |                           |
+| 1C20        | MA 27                      |                                            |                           |
+| 1C50        | MA 28                      |                                            |                           |
+| 1C80        | MA 29                      |                                            |                           |
+| 1CB0        | MA 30                      |                                            |                           |
+| 1CE0        | MA 31                      |                                            |                           |
+| 1D10        | MA 32                      |                                            |                           |
+| 1D40        | MA 33                      |                                            |                           |
+| 1D70        | MA 34                      |                                            |                           |
+| 1DA0        | MA 35                      |                                            |                           |
+| 1DD0        | MA 36                      |                                            |                           |
+| 1E00        | MA 37                      |                                            |                           |
+| 1E30        | MA 38                      |                                            |                           |
+| 1E60        | MA 39                      |                                            |                           |
+| 1E90        | MA 40                      |                                            |                           |
+| 1EC0        | MA 41                      |                                            |                           |
+| 1EF0        | MA 42                      |                                            |                           |
+| 1F20        | MA 43                      |                                            |                           |
+| 1F50        | MA 44                      |                                            |                           |
+| 1F80        | MA 45                      |                                            |                           |
+| 1FB0        | MA 46                      |                                            |                           |
+| 1FE0        | MA 47                      |                                            |                           |
+| 2010        | MA 48                      |                                            |                           |
+| 2040        | MA 49                      |                                            |                           |
+| 2070        | MA 50                      |                                            |                           |
+| 20A0        | MA 51                      |                                            |                           |
+| 20D0        | MA 52                      |                                            |                           |
+| 2100        | MA 53                      |                                            |                           |
+| 2130        | MA 54                      |                                            |                           |
+| 2160        | MA 55                      |                                            |                           |
+| 2190        | MA 56                      |                                            |                           |
+| 21C0        | MA 57                      |                                            |                           |
+| 21F0        | MA 58                      |                                            |                           |
+| 2220        | MA 59                      |                                            |                           |
+| 2250        | MA 60                      |                                            |                           |
+| 2280        | MA 61                      |                                            |                           |
+| 22B0        | MA 62                      |                                            |                           |
+| 22E0        | MA 63                      |                                            | x **(fixed)**             |
+| 2310        | MA 64                      |                                            | x **(fixed)**             |
 
 ### Playbacks
 
-| Register | Description       | Details                         | Notes (x=verified) |
-| -------- | ----------------- | ------------------------------- | ------------------ |
-| 2340     | AN 1 mute         | 0=off 1=on                      |                    |
-| 2341     | AN 1 fx send      | 1/10 fixed point, -65.0dB-0.0dB |                    |
-| 2342     | AN 1 stereo       | 0=off 1=on                      |                    |
-| 2343     | AN 1 width        | 1/100 fixed point, -1.00-1.00   |                    |
-| 2344     | AN 1 ms proc      | 0=off 1=on                      |                    |
-| 2345     | AN 1 phase invert | 0=off 1=on                      |                    |
-| 234A     | AN 2              |                                 |                    |
-| 2354     | AN 3              |                                 |                    |
-| 235E     | AN 4              |                                 |                    |
-| 2368     | AN 5              |                                 |                    |
-| 2372     | AN 6              |                                 |                    |
-| 237C     | AN 7              |                                 |                    |
-| 2386     | AN 8              |                                 |                    |
-| 2390     | PH 9              |                                 |                    |
-| 239A     | PH 10             |                                 |                    |
-| 23A4     | PH 11             |                                 |                    |
-| 23AE     | PH 12             |                                 |                    |
-| 23B8     | AES L             |                                 |                    |
-| 23C2     | AES R             |                                 |                    |
-| 23CC     | ADAT 1            |                                 |                    |
-| 23D6     | ADAT 2            |                                 |                    |
-| 23E0     | ADAT 3            |                                 |                    |
-| 23EA     | ADAT 4            |                                 |                    |
-| 23F4     | ADAT 5            |                                 |                    |
-| 23FE     | ADAT 6            |                                 |                    |
-| 2408     | ADAT 7            |                                 |                    |
-| 2412     | ADAT 8            |                                 |                    |
-| 241C     | ADAT 9            |                                 |                    |
-| 2426     | ADAT 10           |                                 |                    |
-| 2430     | ADAT 11           |                                 |                    |
-| 243A     | ADAT 12           |                                 |                    |
-| 2444     | ADAT 13           |                                 |                    |
-| 244E     | ADAT 14           |                                 |                    |
-| 2458     | ADAT 15           |                                 |                    |
-| 2462     | ADAT 16           |                                 |                    |
-| 246C     | MA 1              |                                 |                    |
-| 2476     | MA 2              |                                 |                    |
-| 2480     | MA 3              |                                 |                    |
-| 248A     | MA 4              |                                 |                    |
-| 2494     | MA 5              |                                 |                    |
-| 249E     | MA 6              |                                 |                    |
-| 24A8     | MA 7              |                                 |                    |
-| 24B2     | MA 8              |                                 |                    |
-| 24BC     | MA 9              |                                 |                    |
-| 24C6     | MA 10             |                                 |                    |
-| 24D0     | MA 11             |                                 |                    |
-| 24DA     | MA 12             |                                 |                    |
-| 24E4     | MA 13             |                                 |                    |
-| 24EE     | MA 14             |                                 |                    |
-| 24F8     | MA 15             |                                 |                    |
-| 2502     | MA 16             |                                 |                    |
-| 250C     | MA 17             |                                 |                    |
-| 2516     | MA 18             |                                 |                    |
-| 2520     | MA 19             |                                 |                    |
-| 252A     | MA 20             |                                 |                    |
-| 2534     | MA 21             |                                 |                    |
-| 253E     | MA 22             |                                 |                    |
-| 2548     | MA 23             |                                 |                    |
-| 2552     | MA 24             |                                 |                    |
-| 255C     | MA 25             |                                 |                    |
-| 2566     | MA 26             |                                 |                    |
-| 2570     | MA 27             |                                 |                    |
-| 257A     | MA 28             |                                 |                    |
-| 2584     | MA 29             |                                 |                    |
-| 258E     | MA 30             |                                 |                    |
-| 2598     | MA 31             |                                 |                    |
-| 25A2     | MA 32             |                                 |                    |
-| 25AC     | MA 33             |                                 |                    |
-| 25B6     | MA 34             |                                 |                    |
-| 25C0     | MA 35             |                                 |                    |
-| 25CA     | MA 36             |                                 |                    |
-| 25D4     | MA 37             |                                 |                    |
-| 25DE     | MA 38             |                                 |                    |
-| 25E8     | MA 39             |                                 |                    |
-| 25F2     | MA 40             |                                 |                    |
-| 25FC     | MA 41             |                                 |                    |
-| 2606     | MA 42             |                                 |                    |
-| 2610     | MA 43             |                                 |                    |
-| 261A     | MA 44             |                                 |                    |
-| 2624     | MA 45             |                                 |                    |
-| 262E     | MA 46             |                                 |                    |
-| 2638     | MA 47             |                                 |                    |
-| 2642     | MA 48             |                                 |                    |
-| 264C     | MA 49             |                                 |                    |
-| 2656     | MA 50             |                                 |                    |
-| 2660     | MA 51             |                                 |                    |
-| 266A     | MA 52             |                                 |                    |
-| 2674     | MA 53             |                                 |                    |
-| 267E     | MA 54             |                                 |                    |
-| 2688     | MA 55             |                                 |                    |
-| 2692     | MA 56             |                                 |                    |
-| 269C     | MA 57             |                                 |                    |
-| 26A6     | MA 58             |                                 |                    |
-| 26B0     | MA 59             |                                 |                    |
-| 26BA     | MA 60             |                                 |                    |
-| 26C4     | MA 61             |                                 |                    |
-| 26CE     | MA 62             |                                 |                    |
-| 26D8     | MA 63             |                                 |                    |
-| 26E2     | MA 64             |                                 |                    |
+| Register    | Description       | Details                         | Notes                        |
+| ----------- | ----------------- | ------------------------------- | ---------------------------- |
+| 2340        | AN 1 mute         | 0=off 1=on                      |                              |
+| 2341        | AN 1 fx send      | 1/10 fixed point, -65.0dB-0.0dB |                              |
+| 2342        | AN 1 stereo       | 0=off 1=on                      |                              |
+| 2343        | AN 1 width        | 1/100 fixed point, -1.00-1.00   |                              |
+| 2344        | AN 1 ms proc      | 0=off 1=on                      |                              |
+| 2345        | AN 1 phase invert | 0=off 1=on                      |                              |
+| 2346 - 2349 | ?                 | ?                               | 4 Regs UNKNOWN               |
+| 234A        | AN 2              |                                 | 0xA (10) Regs per Channel    |
+| 2354        | AN 3              |                                 |                              |
+| 235E        | AN 4              |                                 |                              |
+| 2368        | AN 5              |                                 |                              |
+| 2372        | AN 6              |                                 |                              |
+| 237C        | AN 7              |                                 |                              |
+| 2386        | AN 8              |                                 |                              |
+| 2390        | PH 9              |                                 |                              |
+| 239A        | PH 10             |                                 |                              |
+| 23A4        | PH 11             |                                 |                              |
+| 23AE        | PH 12             |                                 |                              |
+| 23B8        | AES L             |                                 |                              |
+| 23C2        | AES R             |                                 |                              |
+| 23CC        | ADAT 1            |                                 |                              |
+| 23D6        | ADAT 2            |                                 |                              |
+| 23E0        | ADAT 3            |                                 |                              |
+| 23EA        | ADAT 4            |                                 |                              |
+| 23F4        | ADAT 5            |                                 |                              |
+| 23FE        | ADAT 6            |                                 |                              |
+| 2408        | ADAT 7            |                                 |                              |
+| 2412        | ADAT 8            |                                 |                              |
+| 241C        | ADAT 9            |                                 |                              |
+| 2426        | ADAT 10           |                                 |                              |
+| 2430        | ADAT 11           |                                 |                              |
+| 243A        | ADAT 12           |                                 |                              |
+| 2444        | ADAT 13           |                                 |                              |
+| 244E        | ADAT 14           |                                 |                              |
+| 2458        | ADAT 15           |                                 |                              |
+| 2462        | ADAT 16           |                                 |                              |
+| 246C        | MA 1              |                                 |                              |
+| 2476        | MA 2              |                                 |                              |
+| 2480        | MA 3              |                                 |                              |
+| 248A        | MA 4              |                                 |                              |
+| 2494        | MA 5              |                                 |                              |
+| 249E        | MA 6              |                                 |                              |
+| 24A8        | MA 7              |                                 |                              |
+| 24B2        | MA 8              |                                 |                              |
+| 24BC        | MA 9              |                                 |                              |
+| 24C6        | MA 10             |                                 |                              |
+| 24D0        | MA 11             |                                 |                              |
+| 24DA        | MA 12             |                                 |                              |
+| 24E4        | MA 13             |                                 |                              |
+| 24EE        | MA 14             |                                 |                              |
+| 24F8        | MA 15             |                                 |                              |
+| 2502        | MA 16             |                                 |                              |
+| 250C        | MA 17             |                                 |                              |
+| 2516        | MA 18             |                                 |                              |
+| 2520        | MA 19             |                                 |                              |
+| 252A        | MA 20             |                                 |                              |
+| 2534        | MA 21             |                                 |                              |
+| 253E        | MA 22             |                                 |                              |
+| 2548        | MA 23             |                                 |                              |
+| 2552        | MA 24             |                                 |                              |
+| 255C        | MA 25             |                                 |                              |
+| 2566        | MA 26             |                                 |                              |
+| 2570        | MA 27             |                                 |                              |
+| 257A        | MA 28             |                                 |                              |
+| 2584        | MA 29             |                                 |                              |
+| 258E        | MA 30             |                                 |                              |
+| 2598        | MA 31             |                                 |                              |
+| 25A2        | MA 32             |                                 |                              |
+| 25AC        | MA 33             |                                 |                              |
+| 25B6        | MA 34             |                                 |                              |
+| 25C0        | MA 35             |                                 |                              |
+| 25CA        | MA 36             |                                 |                              |
+| 25D4        | MA 37             |                                 |                              |
+| 25DE        | MA 38             |                                 |                              |
+| 25E8        | MA 39             |                                 |                              |
+| 25F2        | MA 40             |                                 |                              |
+| 25FC        | MA 41             |                                 |                              |
+| 2606        | MA 42             |                                 |                              |
+| 2610        | MA 43             |                                 |                              |
+| 261A        | MA 44             |                                 |                              |
+| 2624        | MA 45             |                                 |                              |
+| 262E        | MA 46             |                                 |                              |
+| 2638        | MA 47             |                                 |                              |
+| 2642        | MA 48             |                                 |                              |
+| 264C        | MA 49             |                                 |                              |
+| 2656        | MA 50             |                                 |                              |
+| 2660        | MA 51             |                                 |                              |
+| 266A        | MA 52             |                                 |                              |
+| 2674        | MA 53             |                                 |                              |
+| 267E        | MA 54             |                                 |                              |
+| 2688        | MA 55             |                                 |                              |
+| 2692        | MA 56             |                                 |                              |
+| 269C        | MA 57             |                                 |                              |
+| 26A6        | MA 58             |                                 |                              |
+| 26B0        | MA 59             |                                 |                              |
+| 26BA        | MA 60             |                                 |                              |
+| 26C4        | MA 61             |                                 |                              |
+| 26CE        | MA 62             |                                 |                              |
+| 26D8        | MA 63             |                                 |                              |
+| 26E2        | MA 64             |                                 |                              |
+| 26EB        | MA64              | ?                               | Last Reg in Playback Section |
+
+### Free/Unknown Regs
+
+| Register | Description | Details                  |
+| -------- | ----------- | ------------------------ |
+| 26EC     |             |                          |
+| ...      |             |                          |
+| 27FF     |             | 0x113 (275) Regs UNKNOWN |
 
 ### Channel Names
 
 #### Input Names
 
-| Register | Channel | Channel Name | Details |
-| -------- | ------- | ------------ | ------- |
-| 2800     | 1       | AN 1         | [0:1]   |
-| 2801     | 1       | AN 1         | [2:3]   |
-| 2802     | 1       | AN 1         | [4:5]   |
-| 2803     | 1       | AN 1         | [6:7]   |
-| 2804     | 1       | AN 1         | [8:9]   |
-| 2805     | 1       | AN 1         | [10:11] |
-| 2808     | 2       | AN 2         |         |
-| 2810     | 3       | AN 3         |         |
-| 2818     | 4       | AN 4         |         |
-| 2820     | 5       | AN 5         |         |
-| 2828     | 6       | AN 6         |         |
-| 2830     | 7       | AN 7         |         |
-| 2838     | 8       | AN 8         |         |
-| 2840     | 9       | Mic/Inst 9   |         |
-| 2848     | 10      | Mic/Inst 10  |         |
-| 2850     | 11      | Mic/Inst 11  |         |
-| 2858     | 12      | Mic/Inst 12  |         |
-| 2860     | 13      | AES L        |         |
-| 2868     | 14      | AES R        |         |
-| 2870     | 15      | ADAT 1       |         |
-| 2878     | 16      | ADAT 2       |         |
-| 2880     | 17      | ADAT 3       |         |
-| 2888     | 18      | ADAT 4       |         |
-| 2890     | 19      | ADAT 5       |         |
-| 2898     | 20      | ADAT 6       |         |
-| 28A0     | 21      | ADAT 7       |         |
-| 28A8     | 22      | ADAT 8       |         |
-| 28B0     | 23      | ADAT 9       |         |
-| 28B8     | 24      | ADAT 10      |         |
-| 28C0     | 25      | ADAT 11      |         |
-| 28C8     | 26      | ADAT 12      |         |
-| 28D0     | 27      | ADAT 13      |         |
-| 28D8     | 28      | ADAT 14      |         |
-| 28E0     | 29      | ADAT 15      |         |
-| 28E8     | 30      | ADAT 16      |         |
-| 28F0     | 31      | MA 1         |         |
-| 28F8     | 32      | MA 2         |         |
-| 2900     | 33      | MA 3         |         |
-| 2908     | 34      | MA 4         |         |
-| 2910     | 35      | MA 5         |         |
-| 2918     | 36      | MA 6         |         |
-| 2920     | 37      | MA 7         |         |
-| 2928     | 38      | MA 8         |         |
-| 2930     | 39      | MA 9         |         |
-| 2938     | 40      | MA 10        |         |
-| 2940     | 41      | MA 11        |         |
-| 2948     | 42      | MA 12        |         |
-| 2950     | 43      | MA 13        |         |
-| 2958     | 44      | MA 14        |         |
-| 2960     | 45      | MA 15        |         |
-| 2968     | 46      | MA 16        |         |
-| 2970     | 47      | MA 17        |         |
-| 2978     | 48      | MA 18        |         |
-| 2980     | 49      | MA 19        |         |
-| 2988     | 50      | MA 20        |         |
-| 2990     | 51      | MA 21        |         |
-| 2998     | 52      | MA 22        |         |
-| 29A0     | 53      | MA 23        |         |
-| 29A8     | 54      | MA 24        |         |
-| 29B0     | 55      | MA 25        |         |
-| 29B8     | 56      | MA 26        |         |
-| 29C0     | 57      | MA 27        |         |
-| 29C8     | 58      | MA 28        |         |
-| 29D0     | 59      | MA 29        |         |
-| 29D8     | 60      | MA 30        |         |
-| 29E0     | 61      | MA 31        |         |
-| 29E8     | 62      | MA 32        |         |
-| 29F0     | 63      | MA 33        |         |
-| 29F8     | 64      | MA 34        |         |
-| 2A00     | 65      | MA 35        |         |
-| 2A08     | 66      | MA 36        |         |
-| 2A10     | 67      | MA 37        |         |
-| 2A18     | 68      | MA 38        |         |
-| 2A20     | 69      | MA 39        |         |
-| 2A28     | 70      | MA 40        |         |
-| 2A30     | 71      | MA 41        |         |
-| 2A38     | 72      | MA 42        |         |
-| 2A40     | 73      | MA 43        |         |
-| 2A48     | 74      | MA 44        |         |
-| 2A50     | 75      | MA 45        |         |
-| 2A58     | 76      | MA 46        |         |
-| 2A60     | 77      | MA 47        |         |
-| 2A68     | 78      | MA 48        |         |
-| 2A70     | 79      | MA 49        |         |
-| 2A78     | 80      | MA 50        |         |
-| 2A80     | 81      | MA 51        |         |
-| 2A88     | 82      | MA 52        |         |
-| 2A90     | 83      | MA 53        |         |
-| 2A98     | 84      | MA 54        |         |
-| 2AA0     | 85      | MA 55        |         |
-| 2AA8     | 86      | MA 56        |         |
-| 2AB0     | 87      | MA 57        |         |
-| 2AB8     | 88      | MA 58        |         |
-| 2AC0     | 89      | MA 59        |         |
-| 2AC8     | 90      | MA 60        |         |
-| 2AD0     | 91      | MA 61        |         |
-| 2AD8     | 92      | MA 62        |         |
-| 2AE0     | 93      | MA 63        |         |
-| 2AE8     | 94      | MA 64        |         |
+| Register    | Channel | Channel Name | Details        |
+| ----------- | ------- | ------------ | -------------- |
+| 2800        | 1       | AN 1         | [0:1]          |
+| 2801        | 1       | AN 1         | [2:3]          |
+| 2802        | 1       | AN 1         | [4:5]          |
+| 2803        | 1       | AN 1         | [6:7]          |
+| 2804        | 1       | AN 1         | [8:9]          |
+| 2805        | 1       | AN 1         | [10:11]        |
+| 2806 - 2807 | ?       | ?            | 2 Regs UNKNOWN |
+| 2808        | 2       | AN 2         |                |
+| 2810        | 3       | AN 3         |                |
+| 2818        | 4       | AN 4         |                |
+| 2820        | 5       | AN 5         |                |
+| 2828        | 6       | AN 6         |                |
+| 2830        | 7       | AN 7         |                |
+| 2838        | 8       | AN 8         |                |
+| 2840        | 9       | Mic/Inst 9   |                |
+| 2848        | 10      | Mic/Inst 10  |                |
+| 2850        | 11      | Mic/Inst 11  |                |
+| 2858        | 12      | Mic/Inst 12  |                |
+| 2860        | 13      | AES L        |                |
+| 2868        | 14      | AES R        |                |
+| 2870        | 15      | ADAT 1       |                |
+| 2878        | 16      | ADAT 2       |                |
+| 2880        | 17      | ADAT 3       |                |
+| 2888        | 18      | ADAT 4       |                |
+| 2890        | 19      | ADAT 5       |                |
+| 2898        | 20      | ADAT 6       |                |
+| 28A0        | 21      | ADAT 7       |                |
+| 28A8        | 22      | ADAT 8       |                |
+| 28B0        | 23      | ADAT 9       |                |
+| 28B8        | 24      | ADAT 10      |                |
+| 28C0        | 25      | ADAT 11      |                |
+| 28C8        | 26      | ADAT 12      |                |
+| 28D0        | 27      | ADAT 13      |                |
+| 28D8        | 28      | ADAT 14      |                |
+| 28E0        | 29      | ADAT 15      |                |
+| 28E8        | 30      | ADAT 16      |                |
+| 28F0        | 31      | MA 1         |                |
+| 28F8        | 32      | MA 2         |                |
+| 2900        | 33      | MA 3         |                |
+| 2908        | 34      | MA 4         |                |
+| 2910        | 35      | MA 5         |                |
+| 2918        | 36      | MA 6         |                |
+| 2920        | 37      | MA 7         |                |
+| 2928        | 38      | MA 8         |                |
+| 2930        | 39      | MA 9         |                |
+| 2938        | 40      | MA 10        |                |
+| 2940        | 41      | MA 11        |                |
+| 2948        | 42      | MA 12        |                |
+| 2950        | 43      | MA 13        |                |
+| 2958        | 44      | MA 14        |                |
+| 2960        | 45      | MA 15        |                |
+| 2968        | 46      | MA 16        |                |
+| 2970        | 47      | MA 17        |                |
+| 2978        | 48      | MA 18        |                |
+| 2980        | 49      | MA 19        |                |
+| 2988        | 50      | MA 20        |                |
+| 2990        | 51      | MA 21        |                |
+| 2998        | 52      | MA 22        |                |
+| 29A0        | 53      | MA 23        |                |
+| 29A8        | 54      | MA 24        |                |
+| 29B0        | 55      | MA 25        |                |
+| 29B8        | 56      | MA 26        |                |
+| 29C0        | 57      | MA 27        |                |
+| 29C8        | 58      | MA 28        |                |
+| 29D0        | 59      | MA 29        |                |
+| 29D8        | 60      | MA 30        |                |
+| 29E0        | 61      | MA 31        |                |
+| 29E8        | 62      | MA 32        |                |
+| 29F0        | 63      | MA 33        |                |
+| 29F8        | 64      | MA 34        |                |
+| 2A00        | 65      | MA 35        |                |
+| 2A08        | 66      | MA 36        |                |
+| 2A10        | 67      | MA 37        |                |
+| 2A18        | 68      | MA 38        |                |
+| 2A20        | 69      | MA 39        |                |
+| 2A28        | 70      | MA 40        |                |
+| 2A30        | 71      | MA 41        |                |
+| 2A38        | 72      | MA 42        |                |
+| 2A40        | 73      | MA 43        |                |
+| 2A48        | 74      | MA 44        |                |
+| 2A50        | 75      | MA 45        |                |
+| 2A58        | 76      | MA 46        |                |
+| 2A60        | 77      | MA 47        |                |
+| 2A68        | 78      | MA 48        |                |
+| 2A70        | 79      | MA 49        |                |
+| 2A78        | 80      | MA 50        |                |
+| 2A80        | 81      | MA 51        |                |
+| 2A88        | 82      | MA 52        |                |
+| 2A90        | 83      | MA 53        |                |
+| 2A98        | 84      | MA 54        |                |
+| 2AA0        | 85      | MA 55        |                |
+| 2AA8        | 86      | MA 56        |                |
+| 2AB0        | 87      | MA 57        |                |
+| 2AB8        | 88      | MA 58        |                |
+| 2AC0        | 89      | MA 59        |                |
+| 2AC8        | 90      | MA 60        |                |
+| 2AD0        | 91      | MA 61        |                |
+| 2AD8        | 92      | MA 62        |                |
+| 2AE0        | 93      | MA 63        |                |
+| 2AE8        | 94      | MA 64        |                |
 
 #### Output Names
 
@@ -751,28 +763,36 @@ URB control requests are used for hardware related settings.
 
 Note: The Mixable 94/54/34 channel format (24 Bit Signed Integer) modes can be selected in AMS App individually for Inputs and Outputs.
 
-### Hardware
+### Options
+
+#### Hardware [R] [W]
+
+| Register    | Description        | Details                                   | Notes                      |
+| ----------- | ------------------ | ----------------------------------------- | -------------------------- |
+| 3078        | AES input          | 0=XLR 1=Optical 2                         | **<mark>Hardware</mark>**  |
+| 3079        | Optical Out 1      | 0=ADAT 1=SPDIF                            |                            |
+| 307A        | Optical Out 2      | 0=ADAT 1=SPDIF 2=AES                      |                            |
+| 307B        | AES channel status | 0=Consumer 1=Professional                 |                            |
+| 307C        | Interface Mode     | 0=Auto 1=USB2 2=USB3 3=CC                 |                            |
+| 307D        | CC Routing         | 0=All Ch. 1=Phones                        |                            |
+| 307E        | Standalone MIDI    | 0=off 1=MIDI 1 2=MIDI 2 3=MADI O 4=MADI C |                            |
+| 307F        | Standalone ARC     | 0=volume 1=1s op 2=normal                 |                            |
+| 3080        | Lock Keys          | 0=off 1=Keys 2=All                        |                            |
+| 3081        | Remap Keys         | 0=off 1=on                                |                            |
+| 3082        | MIC / GAIN         | 0=Default 1=Setup ... 0x0021=TotalMix     |                            |
+| 3083        | REC / PLAY         | 0=Default 1=Setup ... 0x0021=TotalMix     |                            |
+| 3084        | CHAN / MIX         | 0=Default 1=Setup ... 0x0021=TotalMix     |                            |
+| 3085        | SETUP / R.         | 0=Default 1=Setup ... 0x0021=TotalMix     |                            |
+| 3086        | LCD Contrast       | FFEC=-20% ... FFFF=-1% 0=0% ... 0014=20%  |                            |
+| 3087        | Test Results       | 0=? ... 5=MSD?                            | <mark>**Diagnosis**</mark> |
+| 3088        | SW Version         | Change on Panel does not show any Reg/Val |                            |
+| ...         |                    |                                           |                            |
+| 3089 - 308B | ?                  | ?                                         | 3 Regs UNKNOWN             |
+
+#### MADI
 
 | Register | Description            | Details                                                                                                                                                                                                                                                                                                                                                                                                           | Notes (x=verified) |
 | -------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
-| 3078     | AES input              | 0=XLR 1=Optical 2                                                                                                                                                                                                                                                                                                                                                                                                 | x **(fixed)**      |
-| 3079     | Optical Out 1          | 0=ADAT 1=SPDIF                                                                                                                                                                                                                                                                                                                                                                                                    | x **(fixed)**      |
-| 307A     | Optical Out 2          | 0=ADAT 1=SPDIF 2=AES                                                                                                                                                                                                                                                                                                                                                                                              | x **(fixed)**      |
-| 307B     | AES channel status     | 0=Consumer 1=Professional                                                                                                                                                                                                                                                                                                                                                                                         | x **(fixed)**      |
-| 307C     | Interface Mode         | 0=Auto 1=USB2 2=USB3 3=CC                                                                                                                                                                                                                                                                                                                                                                                         | x **(fixed)**      |
-| 307D     | CC Routing             | 0=All Ch. 1=Phones                                                                                                                                                                                                                                                                                                                                                                                                | x **(fixed)**      |
-| 307E     | Standalone MIDI        | 0=off 1=MIDI 1 2=MIDI 2 3=MADI O 4=MADI C                                                                                                                                                                                                                                                                                                                                                                         | x **(fixed)**      |
-| 307F     | Standalone ARC         | 0=volume 1=1s op 2=normal                                                                                                                                                                                                                                                                                                                                                                                         | x **(fixed)**      |
-| 3080     | Lock Keys              | 0=off 1=Keys 2=All                                                                                                                                                                                                                                                                                                                                                                                                | x **(fixed)**      |
-| 3081     | Remap Keys             | 0=off 1=on                                                                                                                                                                                                                                                                                                                                                                                                        | x **(fixed)**      |
-| 3082     | MIC / GAIN             | 0=Default 1=Setup ... 0x0021=TotalMix                                                                                                                                                                                                                                                                                                                                                                             | x **(fixed)**      |
-| 3083     | REC / PLAY             | 0=Default 1=Setup ... 0x0021=TotalMix                                                                                                                                                                                                                                                                                                                                                                             | x **(fixed)**      |
-| 3084     | CHAN / MIX             | 0=Default 1=Setup ... 0x0021=TotalMix                                                                                                                                                                                                                                                                                                                                                                             | x **(fixed)**      |
-| 3085     | SETUP / R.             | 0=Default 1=Setup ... 0x0021=TotalMix                                                                                                                                                                                                                                                                                                                                                                             | x **(fixed)**      |
-| 3086     | LCD Contrast           | FFEC=-20% ... FFFF=-1% 0=0% ... 0014=20%                                                                                                                                                                                                                                                                                                                                                                          | x **(fixed)**      |
-| 3087     | Test Results           | 0=? ... 5=MSD?                                                                                                                                                                                                                                                                                                                                                                                                    | x **(fixed)**      |
-| 3088?    | SW Version?            | Change on Panel does not show any Reg/Val                                                                                                                                                                                                                                                                                                                                                                         | x **(fixed)**      |
-| ...      |                        |                                                                                                                                                                                                                                                                                                                                                                                                                   |                    |
 | 308C     | MADI input             | 0=Optical 1=Coaxial 2=Auto 3=Split                                                                                                                                                                                                                                                                                                                                                                                | x **(fixed)**      |
 | 308D     | MADI output            | 0=Optical 1=Mirror 2=Split                                                                                                                                                                                                                                                                                                                                                                                        | x **(fixed)**      |
 | 308E     | MADI frames            | 0=96k 1=48k                                                                                                                                                                                                                                                                                                                                                                                                       | x **(fixed)**      |
@@ -784,136 +804,144 @@ Note: The Mixable 94/54/34 channel format (24 Bit Signed Integer) modes can be s
 
 ### Room EQ
 
-| Register              | Description                  | Details                                    |
-| --------------------- | ---------------------------- | ------------------------------------------ |
-| 3426[R]/30A0[W]       | AN 1 delay                   | 1/100 fixed point, 0.00ms–42.50ms          |
-| 3427[R]/30A1[W]       | AN 1 room EQ enable          | 0=off 1=on                                 |
-| 3428[R]/30A2[W]       | AN 1 room EQ band 1 type     | 0=Bell 1=Low Shelf 2=High Pass 3=Low Pass  |
-| 3429[R]/30A3[W]       | AN 1 room EQ band 1 gain     | 1/10 fixed point, -20.0dB–20.0dB           |
-| 342A[R]/30A4[W]       | AN 1 room EQ band 1 freq     | 20Hz–20000Hz                               |
-| 342B[R]/30A5[W]       | AN 1 room EQ band 1 q        | 0.4–9.9                                    |
-| 342C[R]/30A6[W]       | AN 1 room EQ band 2 gain     | 1/10 fixed point, -20.0dB–20.0dB           |
-| 342D[R]/30A7[W]       | AN 1 room EQ band 2 freq     | 20Hz–20000Hz                               |
-| 342E[R]/30A8[W]       | AN 1 room EQ band 2 q        | 0.4–9.9                                    |
-| 342F[R]/30A9[W]       | AN 1 room EQ band 3 gain     | 1/10 fixed point, -20.0dB–20.0dB           |
-| 3430[R]/30AA[W]       | AN 1 room EQ band 3 freq     | 20Hz–20000Hz                               |
-| 3431[R]/30AB[W]       | AN 1 room EQ band 3 q        | 0.4–9.9                                    |
-| 3432[R]/30AC[W]       | AN 1 room EQ band 4 gain     | 1/10 fixed point, -20.0dB–20.0dB           |
-| 3433[R]/30AD[W]       | AN 1 room EQ band 4 freq     | 20Hz–20000Hz                               |
-| 3434[R]/30AE[W]       | AN 1 room EQ band 4 q        | 0.4–9.9                                    |
-| 3435[R]/30AF[W]       | AN 1 room EQ band 5 gain     | 1/10 fixed point, -20.0dB–20.0dB           |
-| 3436[R]/30B0[W]       | AN 1 room EQ band 5 freq     | 20Hz–20000Hz                               |
-| 3437[R]/30B1[W]       | AN 1 room EQ band 5 q        | 0.4–9.9                                    |
-| 3438[R]/30B2[W]       | AN 1 room EQ band 6 gain     | 1/10 fixed point, -20.0dB–20.0dB           |
-| 3439[R]/30B3[W]       | AN 1 room EQ band 6 freq     | 20Hz–20000Hz                               |
-| 343A[R]/30B4[W]       | AN 1 room EQ band 6 q        | 0.4–9.9                                    |
-| 343B[R]/30B5[W]       | AN 1 room EQ band 7 gain     | 1/10 fixed point, -20.0dB–20.0dB           |
-| 343C[R]/30B6[W]       | AN 1 room EQ band 7 freq     | 20Hz–20000Hz                               |
-| 343D[R]/30B7[W]       | AN 1 room EQ band 7 q        | 0.4–9.9                                    |
-| 343E[R]/30B8[W]       | AN 1 room EQ band 8 type     | 0=Bell 1=High Shelf 2=Low Pass 3=High Pass |
-| 343F[R]/30B9[W]       | AN 1 room EQ band 8 gain     | 1/10 fixed point, -20.0dB–20.0dB           |
-| 3440[R]/30BA[W]       | AN 1 room EQ band 8 freq     | 20Hz–20000Hz                               |
-| 3441[R]/30BB[W]       | AN 1 room EQ band 8 q        | 0.4–9.9                                    |
-| 3442[R]/30BC[W]       | AN 1 room EQ band 9 type     | 0=Bell 1=High Shelf 2=Low Pass 3=High Pass |
-| 3443[R]/30BD[W]       | AN 1 room EQ band 9 gain     | 1/10 fixed point, -20.0dB–20.0dB           |
-| 3444[R]/30BE[W]       | AN 1 room EQ band 9 freq     | 20Hz–20000Hz                               |
-| 3445[R]/30BF[W]       | AN 1 room EQ band 9 q        | 0.4–9.9                                    |
-| ...                   | ...                          | ...                                        |
-| 3446[R]/30C0[W]       | AN 2 delay                   | 1/100 fixed point, 0.00ms–42.50ms          |
-| 3447[R]/30C1[W]       | AN 2 room EQ enable          | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 3466[R]/30E0[W]       | AN 3 delay                   | 1/100 fixed point, 0.00ms–42.50ms          |
-| 3467[R]/30E1[W]       | AN 3 room EQ enable          | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 3486[R]/3100[W]       | AN 4 delay                   | 1/100 fixed point, 0.00ms–42.50ms          |
-| 3487[R]/3101[W]       | AN 4 room EQ enable          | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 34A6[R]/3120[W]       | AN 5 delay                   | 1/100 fixed point, 0.00ms–42.50ms          |
-| 34A7[R]/3121[W]       | AN 5 room EQ enable          | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 34C6[R]/3140[W]       | AN 6 delay                   | 1/100 fixed point, 0.00ms–42.50ms          |
-| 34C7[R]/3141[W]       | AN 6 room EQ enable          | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 34E6[R]/3160[W]       | AN 7 delay                   | 1/100 fixed point, 0.00ms–42.50ms          |
-| 34E7[R]/3161[W]       | AN 7 room EQ enable          | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 3506[R]/3180[W]       | AN 8 delay                   | 1/100 fixed point, 0.00ms–42.50ms          |
-| 3507[R]/3181[W]       | AN 8 room EQ enable          | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 3526[R]/31A0[W]       | PH 9 delay                   | 1/100 fixed point, 0.00ms–42.50ms          |
-| 3527[R]/31A1[W]       | PH 9 room EQ enable          | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 3546[R]/31C0[W]       | PH 10 delay                  | 1/100 fixed point, 0.00ms–42.50ms          |
-| 3547[R]/31C1[W]       | PH 10 room EQ enable         | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 3566[R]/31E0[W]       | PH 11 delay                  | 1/100 fixed point, 0.00ms–42.50ms          |
-| 3567[R]/31E1[W]       | PH 11 room EQ enable         | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 3586[R]/3200[W]       | PH 12 delay                  | 1/100 fixed point, 0.00ms–42.50ms          |
-| 3587[R]/3201[W]       | PH 12 room EQ enable         | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 35A6[R]/3220[W]       | AES L delay                  | 1/100 fixed point, 0.00ms–42.50ms          |
-| 35A7[R]/3221[W]       | AES L room EQ enable         | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 35C6[R]/3240[W]       | AES R delay                  | 1/100 fixed point, 0.00ms–42.50ms          |
-| 35C7[R]/3241[W]       | AES R room EQ enable         | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 35E6[R]/3260[W]       | ADAT 1 delay                 | 1/100 fixed point, 0.00ms–42.50ms          |
-| 35E7[R]/3261[W]       | ADAT 1 room EQ enable        | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 3606[R]/3280[W]       | ADAT 2 delay                 | 1/100 fixed point, 0.00ms–42.50ms          |
-| 3607[R]/3281[W]       | ADAT 2 room EQ enable        | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 3626[R]/32A0[W]       | ADAT 3 delay                 | 1/100 fixed point, 0.00ms–42.50ms          |
-| 3627[R]/32A1[W]       | ADAT 3 room EQ enable        | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 3646[R]/32C0[W]       | ADAT 4 delay                 | 1/100 fixed point, 0.00ms–42.50ms          |
-| 3647[R]/32C1[W]       | ADAT 4 room EQ enable        | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 3666[R]/32E0[W]       | ADAT 5 delay                 | 1/100 fixed point, 0.00ms–42.50ms          |
-| 3667[R]/32E1[W]       | ADAT 5 room EQ enable        | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 3686[R]/3300[W]       | ADAT 6 delay                 | 1/100 fixed point, 0.00ms–42.50ms          |
-| 3687[R]/3301[W]       | ADAT 6 room EQ enable        | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 36A6[R]/3320[W]       | ADAT 7 delay                 | 1/100 fixed point, 0.00ms–42.50ms          |
-| 36A7[R]/3321[W]       | ADAT 7 room EQ enable        | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 36C6[R]/3340[W]       | ADAT 8 delay                 | 1/100 fixed point, 0.00ms–42.50ms          |
-| 36C7[R]/3341[W]       | ADAT 8 room EQ enable        | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 36E6[R]/3360[W]       | ADAT 9 delay                 | 1/100 fixed point, 0.00ms–42.50ms          |
-| 36E7[R]/3361[W]       | ADAT 9 room EQ enable        | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 3706[R]/3380[W]       | ADAT 10 delay                | 1/100 fixed point, 0.00ms–42.50ms          |
-| 3707[R]/3381[W]       | ADAT 10 room EQ enable       | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 3726[R]/33A0[W]       | ADAT 11 delay                | 1/100 fixed point, 0.00ms–42.50ms          |
-| 3727[R]/33A1[W]       | ADAT 11 room EQ enable       | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 3746[R]/33C0[W]       | ADAT 12 delay                | 1/100 fixed point, 0.00ms–42.50ms          |
-| 3747[R]/33C1[W]       | ADAT 12 room EQ enable       | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 3766[R]/33E0[W]       | ADAT 13 delay                | 1/100 fixed point, 0.00ms–42.50ms          |
-| 3767[R]/33E1[W]       | ADAT 13 room EQ enable       | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 3786[R]/3400[W]       | ADAT 14 delay                | 1/100 fixed point, 0.00ms–42.50ms          |
-| 3787[R]/3401[W]       | ADAT 14 room EQ enable       | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 37A6[R]/3420[W]       | ADAT 15 delay                | 1/100 fixed point, 0.00ms–42.50ms          |
-| 37A7[R]/3421[W]       | ADAT 15 room EQ enable       | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 37C6[R]/3440[W]       | ADAT 16 delay                | 1/100 fixed point, 0.00ms–42.50ms          |
-| 37C7[R]/3441[W]       | ADAT 16 room EQ enable       | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 37E6[R]/3460[W]       | MA 1 delay                   | 1/100 fixed point, 0.00ms–42.50ms          |
-| 37E7[R]/3461[W]       | MA 1 room EQ enable          | 0=off 1=on                                 |
-| ...                   | ...                          | ...                                        |
-| 3806[R]/3480[W]       | MA 2 delay                   | 1/100 fixed point, 0.00ms–42.50ms          |
-| 3807[R]/3481[W]       | MA 2 room EQ enable          | 0=off 1=on                                 |
-| ...                   | ... (MA 3 ... MA 63)         | ...                                        |
-| 3FC6[R]/3C40[W]       | MA 64 delay                  | 1/100 fixed point, 0.00ms–42.50ms          |
-| 3FC7[R]/3C41[W]       | MA 64 room EQ enable         | 0=off 1=on                                 |
+| Register            | Description              | Details                                    | Notes                   |
+| ------------------- | ------------------------ | ------------------------------------------ | ----------------------- |
+| 3426[R]/30A0[W]     | AN 1 delay               | 1/100 fixed point, 0.00ms–42.50ms          | 1F(31) Regs per Channel |
+| 3427[R]/30A1[W]     | AN 1 room EQ enable      | 0=off 1=on                                 |                         |
+| 3428[R]/30A2[W]     | AN 1 room EQ band 1 type | 0=Bell 1=Low Shelf 2=High Pass 3=Low Pass  |                         |
+| 3429[R]/30A3[W]     | AN 1 room EQ band 1 gain | 1/10 fixed point, -20.0dB–20.0dB           |                         |
+| 342A[R]/30A4[W]     | AN 1 room EQ band 1 freq | 20Hz–20000Hz                               |                         |
+| 342B[R]/30A5[W]     | AN 1 room EQ band 1 q    | 0.4–9.9                                    |                         |
+| 342C[R]/30A6[W]     | AN 1 room EQ band 2 gain | 1/10 fixed point, -20.0dB–20.0dB           |                         |
+| 342D[R]/30A7[W]     | AN 1 room EQ band 2 freq | 20Hz–20000Hz                               |                         |
+| 342E[R]/30A8[W]     | AN 1 room EQ band 2 q    | 0.4–9.9                                    |                         |
+| 342F[R]/30A9[W]     | AN 1 room EQ band 3 gain | 1/10 fixed point, -20.0dB–20.0dB           |                         |
+| 3430[R]/30AA[W]     | AN 1 room EQ band 3 freq | 20Hz–20000Hz                               |                         |
+| 3431[R]/30AB[W]     | AN 1 room EQ band 3 q    | 0.4–9.9                                    |                         |
+| 3432[R]/30AC[W]     | AN 1 room EQ band 4 gain | 1/10 fixed point, -20.0dB–20.0dB           |                         |
+| 3433[R]/30AD[W]     | AN 1 room EQ band 4 freq | 20Hz–20000Hz                               |                         |
+| 3434[R]/30AE[W]     | AN 1 room EQ band 4 q    | 0.4–9.9                                    |                         |
+| 3435[R]/30AF[W]     | AN 1 room EQ band 5 gain | 1/10 fixed point, -20.0dB–20.0dB           |                         |
+| 3436[R]/30B0[W]     | AN 1 room EQ band 5 freq | 20Hz–20000Hz                               |                         |
+| 3437[R]/30B1[W]     | AN 1 room EQ band 5 q    | 0.4–9.9                                    |                         |
+| 3438[R]/30B2[W]     | AN 1 room EQ band 6 gain | 1/10 fixed point, -20.0dB–20.0dB           |                         |
+| 3439[R]/30B3[W]     | AN 1 room EQ band 6 freq | 20Hz–20000Hz                               |                         |
+| 343A[R]/30B4[W]     | AN 1 room EQ band 6 q    | 0.4–9.9                                    |                         |
+| 343B[R]/30B5[W]     | AN 1 room EQ band 7 gain | 1/10 fixed point, -20.0dB–20.0dB           |                         |
+| 343C[R]/30B6[W]     | AN 1 room EQ band 7 freq | 20Hz–20000Hz                               |                         |
+| 343D[R]/30B7[W]     | AN 1 room EQ band 7 q    | 0.4–9.9                                    |                         |
+| 343E[R]/30B8[W]     | AN 1 room EQ band 8 type | 0=Bell 1=High Shelf 2=Low Pass 3=High Pass |                         |
+| 343F[R]/30B9[W]     | AN 1 room EQ band 8 gain | 1/10 fixed point, -20.0dB–20.0dB           |                         |
+| 3440[R]/30BA[W]     | AN 1 room EQ band 8 freq | 20Hz–20000Hz                               |                         |
+| 3441[R]/30BB[W]     | AN 1 room EQ band 8 q    | 0.4–9.9                                    |                         |
+| 3442[R]/30BC[W]     | AN 1 room EQ band 9 type | 0=Bell 1=High Shelf 2=Low Pass 3=High Pass |                         |
+| 3443[R]/30BD[W]     | AN 1 room EQ band 9 gain | 1/10 fixed point, -20.0dB–20.0dB           |                         |
+| 3444[R]/30BE[W]     | AN 1 room EQ band 9 freq | 20Hz–20000Hz                               |                         |
+| 3445[R]/30BF[W]     | AN 1 room EQ band 9 q    | 0.4–9.9                                    |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 3446[R]/30C0[W]     | AN 2 delay               | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 3447[R]/30C1[W]     | AN 2 room EQ enable      | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 3466[R]/30E0[W]     | AN 3 delay               | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 3467[R]/30E1[W]     | AN 3 room EQ enable      | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 3486[R]/3100[W]     | AN 4 delay               | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 3487[R]/3101[W]     | AN 4 room EQ enable      | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 34A6[R]/3120[W]     | AN 5 delay               | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 34A7[R]/3121[W]     | AN 5 room EQ enable      | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 34C6[R]/3140[W]     | AN 6 delay               | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 34C7[R]/3141[W]     | AN 6 room EQ enable      | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 34E6[R]/3160[W]     | AN 7 delay               | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 34E7[R]/3161[W]     | AN 7 room EQ enable      | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 3506[R]/3180[W]     | AN 8 delay               | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 3507[R]/3181[W]     | AN 8 room EQ enable      | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 3526[R]/31A0[W]     | PH 9 delay               | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 3527[R]/31A1[W]     | PH 9 room EQ enable      | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 3546[R]/31C0[W]     | PH 10 delay              | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 3547[R]/31C1[W]     | PH 10 room EQ enable     | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 3566[R]/31E0[W]     | PH 11 delay              | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 3567[R]/31E1[W]     | PH 11 room EQ enable     | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 3586[R]/3200[W]     | PH 12 delay              | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 3587[R]/3201[W]     | PH 12 room EQ enable     | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 35A6[R]/3220[W]     | AES L delay              | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 35A7[R]/3221[W]     | AES L room EQ enable     | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 35C6[R]/3240[W]     | AES R delay              | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 35C7[R]/3241[W]     | AES R room EQ enable     | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 35E6[R]/3260[W]     | ADAT 1 delay             | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 35E7[R]/3261[W]     | ADAT 1 room EQ enable    | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 3606[R]/3280[W]     | ADAT 2 delay             | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 3607[R]/3281[W]     | ADAT 2 room EQ enable    | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 3626[R]/32A0[W]     | ADAT 3 delay             | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 3627[R]/32A1[W]     | ADAT 3 room EQ enable    | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 3646[R]/32C0[W]     | ADAT 4 delay             | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 3647[R]/32C1[W]     | ADAT 4 room EQ enable    | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 3666[R]/32E0[W]     | ADAT 5 delay             | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 3667[R]/32E1[W]     | ADAT 5 room EQ enable    | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 3686[R]/3300[W]     | ADAT 6 delay             | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 3687[R]/3301[W]     | ADAT 6 room EQ enable    | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 36A6[R]/3320[W]     | ADAT 7 delay             | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 36A7[R]/3321[W]     | ADAT 7 room EQ enable    | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 36C6[R]/3340[W]     | ADAT 8 delay             | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 36C7[R]/3341[W]     | ADAT 8 room EQ enable    | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 36E6[R]/3360[W]     | ADAT 9 delay             | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 36E7[R]/3361[W]     | ADAT 9 room EQ enable    | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 3706[R]/3380[W]     | ADAT 10 delay            | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 3707[R]/3381[W]     | ADAT 10 room EQ enable   | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 3726[R]/33A0[W]     | ADAT 11 delay            | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 3727[R]/33A1[W]     | ADAT 11 room EQ enable   | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 3746[R]/33C0[W]     | ADAT 12 delay            | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 3747[R]/33C1[W]     | ADAT 12 room EQ enable   | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 3766[R]/33E0[W]     | ADAT 13 delay            | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 3767[R]/33E1[W]     | ADAT 13 room EQ enable   | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 3786[R]/3400[W]     | ADAT 14 delay            | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 3787[R]/3401[W]     | ADAT 14 room EQ enable   | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 37A6[R]/3420[W]     | ADAT 15 delay            | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 37A7[R]/3421[W]     | ADAT 15 room EQ enable   | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 37C6[R]/3440[W]     | ADAT 16 delay            | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 37C7[R]/3441[W]     | ADAT 16 room EQ enable   | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 37E6[R]/3460[W]     | MA 1 delay               | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 37E7[R]/3461[W]     | MA 1 room EQ enable      | 0=off 1=on                                 |                         |
+| ...                 | ...                      | ...                                        |                         |
+| 3806[R]/3480[W]     | MA 2 delay               | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 3807[R]/3481[W]     | MA 2 room EQ enable      | 0=off 1=on                                 |                         |
+| ...                 | ... (MA 3 ... MA 63)     | ...                                        |                         |
+| 3FC6[R]/3C40[W]     | MA 64 delay              | 1/100 fixed point, 0.00ms–42.50ms          |                         |
+| 3FC7[R]/3C41[W]     | MA 64 room EQ enable     | 0=off 1=on                                 |                         |
+| **3FE5[R]/3C5F[W]** | MA 64 room EQ band 9 q   | 0.4–9.9                                    | **Last room EQ Reg**    |
+
+### Polling [W]
+
+| Register | Description                                                                         | Details  |
+| -------- | ----------------------------------------------------------------------------------- | -------- |
+| 3F00     | written with cycling values 0x0000-0x000f, roughly (29.4, 24.3 idle) times a second | CC Mode  |
+| 3DFF     | written with cycling values 0x0000-0x000f, roughly 5 times a second                 | USB Mode |
 
 ### State
 
@@ -964,7 +992,7 @@ Note: The Mixable 94/54/34 channel format (24 Bit Signed Integer) modes can be s
 
 ---
 
-### Mixer
+### Mixer [W]
 
 #### Mixer Inputs
 
