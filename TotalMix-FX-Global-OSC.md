@@ -1,23 +1,23 @@
-# OSC Commands - TotalMix FX 2.1-alpha.2 Global OSC
+# OSC Commands - TotalMix FX 2.1 Global OSC
 
-> [!NOTE]
-> This document is derived from the official RME documentation.
-> Source: [RME Forum – TotalMix FX 2.1 Global OSC](https://forum.rme-audio.de/viewtopic.php?pid=249699#p249699)
-
-
-**Date:** 2026-02-28  
-**Status:** Preliminary – subject to change!!
-
+> [!WARNING]
+> This document is derived from the official RME documentation and my own interpretation.
+> 
+> Source: [RME Forum - TotalMix FX 2.1 Global OSC](https://forum.rme-audio.de/viewtopic.php?pid=249699#p249699)
 
 ---
 
-> [!NOTE]
-> **L/R:** In stereo channels the value differs for left and right channel. Right channel is addressed by channel number + 1; all other parameters are addressed by the left channel number.
-> **(f):** No value necessary.
-> Values are received also as T/F (1.0/0.0) and integer.
-> Channel settings in Channel Layout are effective for Global OSC too – hidden channels may be received by option.
-> Status is sent approximately 1 parameter per second.
+**Date:** 2026-02-28
+**Status:** Preliminary - subject to change
 
+
+> [!NOTE]
+> 
+> - **L/R:** In stereo channels the value differs for left and right channel. Right channel is addressed by channel number + 1; all other parameters are addressed by the left channel number.
+> - **(f):** No value necessary.
+> - Values are received also as T/F (1.0/0.0) and integer.
+> - Channel settings in Channel Layout are effective for Global OSC too - hidden channels may be received by option.
+> - Status is sent approximately 1 parameter per second.
 
 > [!IMPORTANT]
 > "Follow Submix" should be disabled when using Global OSC.
@@ -38,150 +38,202 @@
 
 ## Mix (Channel Strip)
 
-```
-/mix/'input'/in/'output'/fader
-/mix/'input'/in/'output'/balpan
-/mix/'input'/in/'output'/groupflags
-/mix/'input'/in/'output'/solo
-/mix/'input'/in/'output'/faderlin
+### Input
 
-/mix/'playback'/pb/'output'/fader
-/mix/'playback'/pb/'output'/balpan
-/mix/'playback'/pb/'output'/groupflags
-/mix/'playback'/pb/'output'/solo
-/mix/'playback'/pb/'output'/faderlin
-```
+| Path                                      | Type | L/R | Comment                                                          |
+| ----------------------------------------- | ---- | --- | ---------------------------------------------------------------- |
+| `/mix/in/{input n}/{submix n}/fader`      | f    |     | [dB], under-range until -300dB for Off                           |
+| `/mix/in/{input n}/{submix n}/balpan`     | f    |     | -1.0...+1.0                                                      |
+| `/mix/in/{input n}/{submix n}/groupflags` | f    |     | Bit 1..4: Mute 1..4, Bit 6..9: Solo 1..4, Bit 12..16: Fader 1..4 |
+| `/mix/in/{input n}/{submix n}/solo`       | f    |     |                                                                  |
+| `/mix/in/{input n}/{submix n}/faderlin`   | f    |     | Fader position, scaled 0..1, see Fader Curves section            |
 
-| Parameter    | Type | L/R | Comment                                                          |
-| ------------ | ---- | --- | ---------------------------------------------------------------- |
-| `fader`      | f    |     | [dB], under-range until -300dB for Off                           |
-| `balpan`     | f    |     | -1.0...+1.0                                                      |
-| `groupflags` | f    |     | Bit 1..4: Mute 1..4, Bit 6..9: Solo 1..4, Bit 12..16: Fader 1..4 |
-| `solo`       | f    |     |                                                                  |
-| `faderlin`   | f    |     | Fader position, scaled 0..1, see Fader Curves section            |
+### Playback
+
+| Path                                         | Type | L/R | Comment                                                          |
+| -------------------------------------------- | ---- | --- | ---------------------------------------------------------------- |
+| `/mix/pb/{playback n}/{submix n}/fader`      | f    |     | [dB], under-range until -300dB for Off                           |
+| `/mix/pb/{playback n}/{submix n}/balpan`     | f    |     | -1.0...+1.0                                                      |
+| `/mix/pb/{playback n}/{submix n}/groupflags` | f    |     | Bit 1..4: Mute 1..4, Bit 6..9: Solo 1..4, Bit 12..16: Fader 1..4 |
+| `/mix/pb/{playback n}/{submix n}/solo`       | f    |     |                                                                  |
+| `/mix/pb/{playback n}/{submix n}/faderlin`   | f    |     | Fader position, scaled 0..1, see Fader Curves section            |
 
 ---
 
-## Input / Playback / Output Channel Parameters
+## Input Channel Parameters
 
-Applies to `/input/`, `/playback/`, `/output/` prefixes.
+| Path                            | Type | L/R | Comment                                           |
+| ------------------------------- | ---- | --- | ------------------------------------------------- |
+| `/input/{n}/mute`               | f    |     |                                                   |
+| `/input/{n}/fxsend`             | f    |     |                                                   |
+| `/input/{n}/stereo`             | f    |     |                                                   |
+| `/input/{n}/record`             | f    |     |                                                   |
+| `/input/{n}/name`               | s    |     |                                                   |
+| `/input/{n}/playchan`           | f    |     | For stereo channels: consecutive channels in file |
+| `/input/{n}/msproc`             | f    |     |                                                   |
+| `/input/{n}/phase`              | f    | x   |                                                   |
+| `/input/{n}/width`              | f    |     |                                                   |
+| `/input/{n}/pfl`                | f    |     |                                                   |
+| `/input/{n}/gain`               | f    | x   |                                                   |
+| `/input/{n}/reflevel`           | f    |     | Index, depends on device                          |
+| `/input/{n}/48v`                | f    |     |                                                   |
+| `/input/{n}/instrument`         | f    |     |                                                   |
+| `/input/{n}/pad`                | f    |     |                                                   |
+| `/input/{n}/autoset`            | f    |     |                                                   |
+| `/input/{n}/delay`              | f    | x   |                                                   |
+| `/input/{n}/lowcut/enable`      | f    |     |                                                   |
+| `/input/{n}/lowcut/freq`        | f    |     |                                                   |
+| `/input/{n}/lowcut/slope`       | f    |     |                                                   |
+| `/input/{n}/eq/enable`          | f    |     |                                                   |
+| `/input/{n}/eq/band1gain`       | f    |     |                                                   |
+| `/input/{n}/eq/band1freq`       | f    |     |                                                   |
+| `/input/{n}/eq/band1q`          | f    |     |                                                   |
+| `/input/{n}/eq/band2gain`       | f    |     |                                                   |
+| `/input/{n}/eq/band2freq`       | f    |     |                                                   |
+| `/input/{n}/eq/band2q`          | f    |     |                                                   |
+| `/input/{n}/eq/band3gain`       | f    |     |                                                   |
+| `/input/{n}/eq/band3freq`       | f    |     |                                                   |
+| `/input/{n}/eq/band3q`          | f    |     |                                                   |
+| `/input/{n}/eq/band1type`       | f    |     | Index                                             |
+| `/input/{n}/eq/band3type`       | f    |     | Index                                             |
+| `/input/{n}/dynamics/enable`    | f    |     |                                                   |
+| `/input/{n}/dynamics/attack`    | f    |     |                                                   |
+| `/input/{n}/dynamics/release`   | f    |     |                                                   |
+| `/input/{n}/dynamics/compthres` | f    |     |                                                   |
+| `/input/{n}/dynamics/compratio` | f    |     |                                                   |
+| `/input/{n}/dynamics/expthres`  | f    |     |                                                   |
+| `/input/{n}/dynamics/expratio`  | f    |     |                                                   |
+| `/input/{n}/autolevel/enable`   | f    |     |                                                   |
+| `/input/{n}/autolevel/maxgain`  | f    |     |                                                   |
+| `/input/{n}/autolevel/headroom` | f    |     |                                                   |
+| `/input/{n}/autolevel/risetime` | f    |     |                                                   |
 
-| Parameter     | Type | L/R | Comment                                           |
-| ------------- | ---- | --- | ------------------------------------------------- |
-| `mute`        | f    |     |                                                   |
-| `fxsend`      | f    |     |                                                   |
-| `stereo`      | f    |     |                                                   |
-| `record`      | f    |     |                                                   |
-| `name`        | s    |     |                                                   |
-| `playchan`    | f    |     | For stereo channels: consecutive channels in file |
-| `msproc`      | f    |     |                                                   |
-| `phase`       | f    | x   |                                                   |
-| `width`       | f    |     |                                                   |
-| `pfl`         | f    |     |                                                   |
-| `gain`        | f    | x   | On outputs with Room EQ: volume correction        |
-| `reflevel`    | f    |     | Index, depends on device                          |
-| `48v`         | f    |     |                                                   |
-| `instrument`  | f    |     |                                                   |
-| `pad`         | f    |     |                                                   |
-| `autoset`     | f    |     |                                                   |
-| `volume`      | f    |     |                                                   |
-| `faderlin`    | f    |     | Fader position, scaled 0..1                       |
-| `pan`         | f    |     |                                                   |
-| `fxreturn`    | f    |     |                                                   |
-| `crossfeed`   | f    |     |                                                   |
-| `loopback`    | f    |     |                                                   |
-| `talkbacksel` | f    |     |                                                   |
-| `delay`       | f    | x   |                                                   |
+---
 
-### Low Cut
+## Playback Channel Parameters
 
-| Parameter       | Type | Comment |
-| --------------- | ---- | ------- |
-| `lowcut/enable` | f    |         |
-| `lowcut/freq`   | f    |         |
-| `lowcut/slope`  | f    |         |
+| Path                               | Type | L/R | Comment                                           |
+| ---------------------------------- | ---- | --- | ------------------------------------------------- |
+| `/playback/{n}/mute`               | f    |     |                                                   |
+| `/playback/{n}/stereo`             | f    |     |                                                   |
+| `/playback/{n}/record`             | f    |     |                                                   |
+| `/playback/{n}/name`               | s    |     |                                                   |
+| `/playback/{n}/playchan`           | f    |     | For stereo channels: consecutive channels in file |
+| `/playback/{n}/phase`              | f    | x   |                                                   |
+| `/playback/{n}/width`              | f    |     |                                                   |
+| `/playback/{n}/pfl`                | f    |     |                                                   |
+| `/playback/{n}/delay`              | f    | x   |                                                   |
+| `/playback/{n}/eq/enable`          | f    |     |                                                   |
+| `/playback/{n}/eq/band1gain`       | f    |     |                                                   |
+| `/playback/{n}/eq/band1freq`       | f    |     |                                                   |
+| `/playback/{n}/eq/band1q`          | f    |     |                                                   |
+| `/playback/{n}/eq/band2gain`       | f    |     |                                                   |
+| `/playback/{n}/eq/band2freq`       | f    |     |                                                   |
+| `/playback/{n}/eq/band2q`          | f    |     |                                                   |
+| `/playback/{n}/eq/band3gain`       | f    |     |                                                   |
+| `/playback/{n}/eq/band3freq`       | f    |     |                                                   |
+| `/playback/{n}/eq/band3q`          | f    |     |                                                   |
+| `/playback/{n}/eq/band1type`       | f    |     | Index                                             |
+| `/playback/{n}/eq/band3type`       | f    |     | Index                                             |
+| `/playback/{n}/dynamics/enable`    | f    |     |                                                   |
+| `/playback/{n}/dynamics/attack`    | f    |     |                                                   |
+| `/playback/{n}/dynamics/release`   | f    |     |                                                   |
+| `/playback/{n}/dynamics/compthres` | f    |     |                                                   |
+| `/playback/{n}/dynamics/compratio` | f    |     |                                                   |
+| `/playback/{n}/dynamics/expthres`  | f    |     |                                                   |
+| `/playback/{n}/dynamics/expratio`  | f    |     |                                                   |
+| `/playback/{n}/autolevel/enable`   | f    |     |                                                   |
+| `/playback/{n}/autolevel/maxgain`  | f    |     |                                                   |
+| `/playback/{n}/autolevel/headroom` | f    |     |                                                   |
+| `/playback/{n}/autolevel/risetime` | f    |     |                                                   |
 
-### EQ
+---
 
-| Parameter      | Type | Comment |
-| -------------- | ---- | ------- |
-| `eq/enable`    | f    |         |
-| `eq/band1gain` | f    |         |
-| `eq/band1freq` | f    |         |
-| `eq/band1q`    | f    |         |
-| `eq/band2gain` | f    |         |
-| `eq/band2freq` | f    |         |
-| `eq/band2q`    | f    |         |
-| `eq/band3gain` | f    |         |
-| `eq/band3freq` | f    |         |
-| `eq/band3q`    | f    |         |
-| `eq/band1type` | f    | Index   |
-| `eq/band3type` | f    | Index   |
+## Output Channel Parameters
 
-### Dynamics
-
-| Parameter            | Type | Comment |
-| -------------------- | ---- | ------- |
-| `dynamics/enable`    | f    |         |
-| `dynamics/attack`    | f    |         |
-| `dynamics/release`   | f    |         |
-| `dynamics/compthres` | f    |         |
-| `dynamics/compratio` | f    |         |
-| `dynamics/expthres`  | f    |         |
-| `dynamics/expratio`  | f    |         |
-
-### Auto Level
-
-| Parameter            | Type | Comment |
-| -------------------- | ---- | ------- |
-| `autolevel/enable`   | f    |         |
-| `autolevel/maxgain`  | f    |         |
-| `autolevel/headroom` | f    |         |
-| `autolevel/risetime` | f    |         |
-
-### Room EQ (outputs only)
-
-9 bands, each with gain / freq / q. Types for bands 1, 8, 9.
-
-| Parameter          | Type | L/R | Comment |
-| ------------------ | ---- | --- | ------- |
-| `roomeq/enable`    | f    |     |         |
-| `roomeq/band1gain` | f    | x   |         |
-| `roomeq/band1freq` | f    | x   |         |
-| `roomeq/band1q`    | f    | x   |         |
-| `roomeq/band2gain` | f    | x   |         |
-| `roomeq/band2freq` | f    | x   |         |
-| `roomeq/band2q`    | f    | x   |         |
-| `roomeq/band3gain` | f    | x   |         |
-| `roomeq/band3freq` | f    | x   |         |
-| `roomeq/band3q`    | f    | x   |         |
-| `roomeq/band4gain` | f    | x   |         |
-| `roomeq/band4freq` | f    | x   |         |
-| `roomeq/band4q`    | f    | x   |         |
-| `roomeq/band5gain` | f    | x   |         |
-| `roomeq/band5freq` | f    | x   |         |
-| `roomeq/band5q`    | f    | x   |         |
-| `roomeq/band6gain` | f    | x   |         |
-| `roomeq/band6freq` | f    | x   |         |
-| `roomeq/band6q`    | f    | x   |         |
-| `roomeq/band7gain` | f    | x   |         |
-| `roomeq/band7freq` | f    | x   |         |
-| `roomeq/band7q`    | f    | x   |         |
-| `roomeq/band8gain` | f    | x   |         |
-| `roomeq/band8freq` | f    | x   |         |
-| `roomeq/band8q`    | f    | x   |         |
-| `roomeq/band9gain` | f    | x   |         |
-| `roomeq/band9freq` | f    | x   |         |
-| `roomeq/band9q`    | f    | x   |         |
-| `roomeq/band1type` | f    | x   | Index   |
-| `roomeq/band8type` | f    | x   | Index   |
-| `roomeq/band9type` | f    | x   | Index   |
+| Path                             | Type | L/R | Comment                                    |
+| -------------------------------- | ---- | --- | ------------------------------------------ |
+| `/output/{n}/mute`               | f    |     |                                            |
+| `/output/{n}/fxreturn`           | f    |     |                                            |
+| `/output/{n}/stereo`             | f    |     |                                            |
+| `/output/{n}/record`             | f    |     |                                            |
+| `/output/{n}/name`               | s    |     |                                            |
+| `/output/{n}/msproc`             | f    |     |                                            |
+| `/output/{n}/phase`              | f    | x   |                                            |
+| `/output/{n}/width`              | f    |     |                                            |
+| `/output/{n}/pfl`                | f    |     |                                            |
+| `/output/{n}/gain`               | f    | x   | On outputs with Room EQ: volume correction |
+| `/output/{n}/reflevel`           | f    |     | Index, depends on device                   |
+| `/output/{n}/volume`             | f    |     |                                            |
+| `/output/{n}/faderlin`           | f    |     | Fader position, scaled 0..1                |
+| `/output/{n}/pan`                | f    |     |                                            |
+| `/output/{n}/crossfeed`          | f    |     |                                            |
+| `/output/{n}/loopback`           | f    |     |                                            |
+| `/output/{n}/talkbacksel`        | f    |     |                                            |
+| `/output/{n}/delay`              | f    | x   |                                            |
+| `/output/{n}/lowcut/enable`      | f    |     |                                            |
+| `/output/{n}/lowcut/freq`        | f    |     |                                            |
+| `/output/{n}/lowcut/slope`       | f    |     |                                            |
+| `/output/{n}/eq/enable`          | f    |     |                                            |
+| `/output/{n}/eq/band1gain`       | f    |     |                                            |
+| `/output/{n}/eq/band1freq`       | f    |     |                                            |
+| `/output/{n}/eq/band1q`          | f    |     |                                            |
+| `/output/{n}/eq/band2gain`       | f    |     |                                            |
+| `/output/{n}/eq/band2freq`       | f    |     |                                            |
+| `/output/{n}/eq/band2q`          | f    |     |                                            |
+| `/output/{n}/eq/band3gain`       | f    |     |                                            |
+| `/output/{n}/eq/band3freq`       | f    |     |                                            |
+| `/output/{n}/eq/band3q`          | f    |     |                                            |
+| `/output/{n}/eq/band1type`       | f    |     | Index                                      |
+| `/output/{n}/eq/band3type`       | f    |     | Index                                      |
+| `/output/{n}/dynamics/enable`    | f    |     |                                            |
+| `/output/{n}/dynamics/attack`    | f    |     |                                            |
+| `/output/{n}/dynamics/release`   | f    |     |                                            |
+| `/output/{n}/dynamics/compthres` | f    |     |                                            |
+| `/output/{n}/dynamics/compratio` | f    |     |                                            |
+| `/output/{n}/dynamics/expthres`  | f    |     |                                            |
+| `/output/{n}/dynamics/expratio`  | f    |     |                                            |
+| `/output/{n}/autolevel/enable`   | f    |     |                                            |
+| `/output/{n}/autolevel/maxgain`  | f    |     |                                            |
+| `/output/{n}/autolevel/headroom` | f    |     |                                            |
+| `/output/{n}/autolevel/risetime` | f    |     |                                            |
+| `/output/{n}/roomeq/enable`      | f    |     |                                            |
+| `/output/{n}/roomeq/band1gain`   | f    | x   |                                            |
+| `/output/{n}/roomeq/band1freq`   | f    | x   |                                            |
+| `/output/{n}/roomeq/band1q`      | f    | x   |                                            |
+| `/output/{n}/roomeq/band2gain`   | f    | x   |                                            |
+| `/output/{n}/roomeq/band2freq`   | f    | x   |                                            |
+| `/output/{n}/roomeq/band2q`      | f    | x   |                                            |
+| `/output/{n}/roomeq/band3gain`   | f    | x   |                                            |
+| `/output/{n}/roomeq/band3freq`   | f    | x   |                                            |
+| `/output/{n}/roomeq/band3q`      | f    | x   |                                            |
+| `/output/{n}/roomeq/band4gain`   | f    | x   |                                            |
+| `/output/{n}/roomeq/band4freq`   | f    | x   |                                            |
+| `/output/{n}/roomeq/band4q`      | f    | x   |                                            |
+| `/output/{n}/roomeq/band5gain`   | f    | x   |                                            |
+| `/output/{n}/roomeq/band5freq`   | f    | x   |                                            |
+| `/output/{n}/roomeq/band5q`      | f    | x   |                                            |
+| `/output/{n}/roomeq/band6gain`   | f    | x   |                                            |
+| `/output/{n}/roomeq/band6freq`   | f    | x   |                                            |
+| `/output/{n}/roomeq/band6q`      | f    | x   |                                            |
+| `/output/{n}/roomeq/band7gain`   | f    | x   |                                            |
+| `/output/{n}/roomeq/band7freq`   | f    | x   |                                            |
+| `/output/{n}/roomeq/band7q`      | f    | x   |                                            |
+| `/output/{n}/roomeq/band8gain`   | f    | x   |                                            |
+| `/output/{n}/roomeq/band8freq`   | f    | x   |                                            |
+| `/output/{n}/roomeq/band8q`      | f    | x   |                                            |
+| `/output/{n}/roomeq/band9gain`   | f    | x   |                                            |
+| `/output/{n}/roomeq/band9freq`   | f    | x   |                                            |
+| `/output/{n}/roomeq/band9q`      | f    | x   |                                            |
+| `/output/{n}/roomeq/band1type`   | f    | x   | Index                                      |
+| `/output/{n}/roomeq/band8type`   | f    | x   | Index                                      |
+| `/output/{n}/roomeq/band9type`   | f    | x   | Index                                      |
 
 ---
 
 ## Reverb FX
 
-| Parameter           | Type | Comment |
+| Path                | Type | Comment |
 | ------------------- | ---- | ------- |
 | `/reverb/enable`    | f    |         |
 | `/reverb/type`      | f    | Index   |
@@ -202,7 +254,7 @@ Applies to `/input/`, `/playback/`, `/output/` prefixes.
 
 ## Echo FX
 
-| Parameter        | Type | Comment |
+| Path             | Type | Comment |
 | ---------------- | ---- | ------- |
 | `/echo/enable`   | f    |         |
 | `/echo/type`     | f    | Index   |
@@ -216,7 +268,7 @@ Applies to `/input/`, `/playback/`, `/output/` prefixes.
 
 ## Control Room
 
-| Address                     | Type | Comment |
+| Path                        | Type | Comment |
 | --------------------------- | ---- | ------- |
 | `/controlroom/mainout`      | f    |         |
 | `/controlroom/mainoutb`     | f    |         |
@@ -240,7 +292,7 @@ Applies to `/input/`, `/playback/`, `/output/` prefixes.
 
 ## DURec
 
-| Address           | Type | Comment                                                                            |
+| Path              | Type | Comment                                                                            |
 | ----------------- | ---- | ---------------------------------------------------------------------------------- |
 | `/durec/play`     | (f)  | Receive only; ignored if value < 0.5                                               |
 | `/durec/pause`    | (f)  | Receive only; ignored if value < 0.5                                               |
@@ -253,7 +305,7 @@ Applies to `/input/`, `/playback/`, `/output/` prefixes.
 
 ## Global Controls
 
-| Address       | Type | Comment                              |
+| Path          | Type | Comment                              |
 | ------------- | ---- | ------------------------------------ |
 | `/globalmute` | f    |                                      |
 | `/globalsolo` | f    |                                      |
@@ -265,46 +317,46 @@ Applies to `/input/`, `/playback/`, `/output/` prefixes.
 
 ## Groups
 
-| Address                | Type | Comment |
-| ---------------------- | ---- | ------- |
-| `/mutegroup/'number'`  | f    | on/off  |
-| `/sologroup/'number'`  | f    | on/off  |
-| `/fadergroup/'number'` | f    | on/off  |
+| Path              | Type | Comment |
+| ----------------- | ---- | ------- |
+| `/mutegroup/{n}`  | f    | on/off  |
+| `/sologroup/{n}`  | f    | on/off  |
+| `/fadergroup/{n}` | f    | on/off  |
 
 ---
 
 ## Send Channel (Receive Only)
 
-| Address                   | Type | Comment                              |
-| ------------------------- | ---- | ------------------------------------ |
-| `/sendchan/in/'channel'`  | (f)  | Receive only; ignored if value < 0.5 |
-| `/sendchan/pb/'channel'`  | (f)  | Receive only; ignored if value < 0.5 |
-| `/sendchan/out/'channel'` | (f)  | Receive only; ignored if value < 0.5 |
+| Path                | Type | Comment                              |
+| ------------------- | ---- | ------------------------------------ |
+| `/sendchan/in/{n}`  | (f)  | Receive only; ignored if value < 0.5 |
+| `/sendchan/pb/{n}`  | (f)  | Receive only; ignored if value < 0.5 |
+| `/sendchan/out/{n}` | (f)  | Receive only; ignored if value < 0.5 |
 
 ---
 
 ## Snapshots
 
-| Address                   | Type | Comment                              |
-| ------------------------- | ---- | ------------------------------------ |
-| `/snapshot/'number'/load` | (f)  | Receive only; ignored if value < 0.5 |
-| `/snapshot/'number'/save` | (f)  | Receive only; ignored if value < 0.5 |
+| Path                 | Type | Comment                                                                 |
+| -------------------- | ---- | ----------------------------------------------------------------------- |
+| `/snapshot/{n}/load` | (f)  | Receive only; ignored if value < 0.5                                    |
+| `/snapshot/{n}/save` | (f)  | Receive only; ignored if value < 0.5? <mark> not implemented yet</mark> |
 
 ---
 
 ## Level Meters (Send Only)
 
-| Address                | Type | Comment                    |
-| ---------------------- | ---- | -------------------------- |
-| `/level/in/'channel'`  | f    | Peak level [dB], send only |
-| `/level/pb/'channel'`  | f    | Peak level [dB], send only |
-| `/level/out/'channel'` | f    | Peak level [dB], send only |
+| Path             | Type | Comment                    |
+| ---------------- | ---- | -------------------------- |
+| `/level/in/{n}`  | f    | Peak level [dB], send only |
+| `/level/pb/{n}`  | f    | Peak level [dB], send only |
+| `/level/out/{n}` | f    | Peak level [dB], send only |
 
 ---
 
 ## Status (Send Only)
 
-| Address              | Type | Comment                         |
+| Path                 | Type | Comment                         |
 | -------------------- | ---- | ------------------------------- |
 | `/status/device`     | s    | Device name                     |
 | `/status/connection` | f    | 0 = disconnected, 1 = connected |
