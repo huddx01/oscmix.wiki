@@ -20,13 +20,18 @@ https://github.com/michaelforney/oscmix/wiki
 
 ---
 
-## TotalMix FX Global OSC
+## OSC APIs
+
+### [oscmix OSC API](oscmix-OSC-API)
+
+The native API exposed by oscmix to OSC clients.
+
+- [API Reference](oscmix-OSC-API)
+
+### [TotalMix (Global-) OSC API](TotalMix-FX-OSC-API)
 
 RME introduced Global OSC support in TotalMix FX 2.1 alpha 2 (released March 2026).
+Included here as a reference for the upcoming Qt UI, abbreviated from RME's official documentation.
 
-This document is provided here as a reference for users who want to use oscmix
-alongside TotalMix FX Global OSC, or for developers interested in aligning
-oscmix's OSC API with the Global OSC spec.
-
-- [OSC Commands - TotalMix FX 2.1 Global OSC](TotalMix-FX-Global-OSC)
+- [API Reference](TotalMix-FX-OSC-API)
 - [RME announcement](https://forum.rme-audio.de/viewtopic.php?pid=249699#p249699)

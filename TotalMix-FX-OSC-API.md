@@ -6,7 +6,7 @@
 > Source: [RME Forum - TotalMix FX 2.1 Global OSC](https://forum.rme-audio.de/viewtopic.php?pid=249699#p249699)
 
 > [!NOTE]
-> TotalMix FX uses 0-based channel indices; oscmix uses 1-based indices.
+> TotalMix FX uses 0-based channel indices while oscmix uses 1-based channel indices.
 ---
 
 **Date:** 2026-02-28
