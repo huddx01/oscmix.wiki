@@ -9,7 +9,7 @@ Currently only a subset of RME devices are supported by oscmix (see this repos R
 > **Early preview** — approximately 20% of the planned feature set is implemented. Expect rough edges. Feedback and bug reports are welcome.
 
 > [!NOTE]
-> Not all features describe here working yet. I've documented them already here to save time (as they will come soon).
+> Not all features described here are working yet. I've documented them already here to save time (as they will come soon).
 
 
 
