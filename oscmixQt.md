@@ -8,7 +8,7 @@ Currently only a subset of RME devices are supported by oscmix (see this repos R
 
 > **Early preview** — approximately 20% of the planned feature set is implemented. Expect rough edges. Feedback and bug reports are welcome.
 
-![oscmix-qt main window](img/qt/qt-preview.png)
+![oscmix-qt main window](https://raw.githubusercontent.com/huddx01/oscmix/dev/doc/img/qt/qt-preview.png)
 
 ---
 
@@ -211,7 +211,7 @@ The Control Strip is a fixed-width panel docked to the right side of the main wi
 
 A dropdown at the top of the strip lists all currently managed devices. The active device is selected here; the main window switches to that device's channel layout immediately.
 
-![Device selector dropdown](img/qt/device_dropdown.png)
+![Device selector dropdown](https://raw.githubusercontent.com/huddx01/oscmix/dev/doc/img/qt/device_dropdown.png)
 
 Color coding in the dropdown indicates device type and status:
 
@@ -326,7 +326,7 @@ Navigation uses a segmented button bar with four pages: **General**, **UI**, **O
 
 ### OSC - oscmix Auto-Connect
 
-![Settings dialog - OSC page (macOS)](img/qt/settings_macOS.png)
+![Settings dialog - OSC page (macOS)](https://raw.githubusercontent.com/huddx01/oscmix/dev/doc/img/qt/settings_macOS.png)
 
 The **oscmix - MIDI to OSC Connections** group shows all RME devices detected via MIDI scan, with their current connection status and port numbers.
 
@@ -339,7 +339,7 @@ The **oscmix - MIDI to OSC Connections** group shows all RME devices detected vi
 
 The **TotalMix FX - OSC Connections** group supports up to four simultaneous TotalMix FX connections (Conn 1 – Conn 4), each in its own tab.
 
-![Settings dialog - OSC page (Linux)](img/qt/settings_linux.png)
+![Settings dialog - OSC page (Linux)](https://raw.githubusercontent.com/huddx01/oscmix/dev/doc/img/qt/settings_linux.png)
 
 Each slot has:
 
@@ -364,8 +364,8 @@ In TotalMix FX, go to **Mixer Settings → OSC** and configure Global OSC mode:
 3. Under **Remote Controller Address**, set Host to the machine running oscmix-qt and Port to 8222 (default)
 4. Click **Details** and enable **Send all data on start**, **Send status**, **Send changes**
 
-![TotalMix FX OSC settings — Fireface 802](img/qt/tm_802_offline_device.png)
-![TotalMix FX OSC settings — MADIface XT](img/qt/tm_madifaceXT_offline_device.png)
+![TotalMix FX OSC settings — Fireface 802](https://raw.githubusercontent.com/huddx01/oscmix/dev/doc/img/qt/tm_802_offline_device.png)
+![TotalMix FX OSC settings — MADIface XT](https://raw.githubusercontent.com/huddx01/oscmix/dev/doc/img/qt/tm_madifaceXT_offline_device.png)
 
 ### Linux: ALSA Backend
 
@@ -384,7 +384,7 @@ The selected backend is persisted and used for all subsequent **Rescan Devices**
 
 The OSC Debug Log is a non-modal floating window for inspecting raw OSC traffic on the active connection. It is accessed from the **Other** page in the Settings dialog (or via a menu entry, depending on platform).
 
-![OSC Debug Log](img/qt/osc_debug_log.png)
+![OSC Debug Log](https://raw.githubusercontent.com/huddx01/oscmix/dev/doc/img/qt/osc_debug_log.png)
 
 | Option                         | Description                                                                  |
 | ------------------------------ | ---------------------------------------------------------------------------- |
