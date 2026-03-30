@@ -20,6 +20,14 @@ https://github.com/michaelforney/oscmix/wiki
 
 ---
 
+## oscmixQt
+
+### [oscmixQt Documentation](oscmixQt)
+
+Current state of the oscmixQt application doc.
+ 
+---
+
 ## OSC APIs
 
 ### [oscmix OSC API](oscmix-OSC-API)
