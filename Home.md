@@ -6,7 +6,9 @@ Based on findings from [@michaelfourney](https://github.com/michaelforney) and m
 For more details, please see https://github.com/michaelforney/oscmix/issues/4
 
 ### [Fireface UFX](Fireface-UFX)
-Based on contrib of @ibanman555 [mentioned in this issue](https://github.com/huddx01/oscmix/issues/21)
+Based on contrib of [@ibanman555](https://github.com/ibanman555) and my findings. 
+
+[mentioned in this issue](https://github.com/huddx01/oscmix/issues/21)
 
 Not final yet - Registers (like DUREC, hardware, clock etc) are guessed and may need further investigation/verification.
 
