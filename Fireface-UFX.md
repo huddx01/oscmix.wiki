@@ -22,8 +22,8 @@ URB control requests are used for hardware related settings.
 | 0004     | AN 1 play channel          |                                            |       |
 | 0005     | AN 1 msproc                | 0=off 1=on                                 |       |
 | 0006     | AN 1 phase invert          | 0=off 1=on                                 |       |
-| 0007     | AN 1 gain                  | 1/10 fixed point, 0.0dB-12.0dB             |       |
-| 0008     | AN 1 level                 | 0=+4dBu 1=Lo Gain                          |       |
+| 0007     | AN 1 gain                  | ? further investigation needed: 1/10 fixed point, 0.0dB-12.0dB            |       |
+| 0008     | AN 1 level                 | 0=-10dBV, 1=+4dBu 2=Lo Gain                           |       |
 | 0020     | AN 1 low cut enabled       | 0=off 1=on                                 |       |
 | 0021     | AN 1 low cut freq          | 20Hz-500Hz                                 |       |
 | 0022     | AN 1 low cut slope         | 0=6dB/oct 1=12dB/oct 2=18dB/oct 3=24dB/oct |       |
@@ -64,7 +64,7 @@ URB control requests are used for hardware related settings.
 | 0105     | AN 2 msproc                | 0=off 1=on                                 |       |
 | 0106     | AN 2 phase invert          | 0=off 1=on                                 |       |
 | 0107     | AN 2 gain                  | ? further investigation needed: 1/10 fixed point, 0.0dB-12.0dB             |       |
-| 0108     | AN 2 level                 | 0=-10dBV, 1=+4dBu 2=Lo Gain                          |       |
+| 0108     | AN 2 level                 | 0=-10dBV, 1=+4dBu, 2=Lo Gain                          |       |
 | 0120     | AN 2 low cut enabled       | 0=off 1=on                                 |       |
 | 0121     | AN 2 low cut freq          | 20Hz-500Hz                                 |       |
 | 0122     | AN 2 low cut slope         | 0=6dB/oct 1=12dB/oct 2=18dB/oct 3=24dB/oct |       |
