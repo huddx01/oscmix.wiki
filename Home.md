@@ -22,6 +22,14 @@ Based on my personal findings.
 
 For more details, please see https://github.com/michaelforney/oscmix/issues/19
 
+### [Fireface UFX+](Fireface-UFX-)
+
+[@Sojuzstudio](https://github.com/ibanman555) and myself fullfilled lots of details... 
+Not final yet - Registers (like DUREC, etc) are guessed and others may need further investigation/verification.
+See [Fireface UFX+ Support](https://github.com/huddx01/oscmix/issues/24) issue for details.
+
+Based on findings from [@michaelfourney](https://github.com/michaelforney/oscmix/wiki/Fireface-UFX-).
+
 ### Further Information
 https://github.com/michaelforney/oscmix/wiki
 
