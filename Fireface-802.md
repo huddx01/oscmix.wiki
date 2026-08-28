@@ -117,7 +117,7 @@ URB control requests are used for hardware related settings.
 | 0804     | Mic/Inst 9 play channel          |                                            |                                      |
 | 0805     | Mic/Inst 9 msproc                | 0=off 1=on                                 |                                      |
 | 0806     | Mic/Inst 9 phase invert          | 0=off 1=on                                 |                                      |
-| 0807     | Mic/Inst 9 gain                  | 1/10 fixed point, 0.0dB-12.0dB             |                                      |
+| ~~0807~~ | ~~Mic/Inst 9 gain~~              | ~~1/10 fixed point, 0.0dB-12.0dB~~         | no digital gain (802 has physical knobs) |
 | 0808     | Mic/Inst 9 48v                   | 0=off 1=on                                 |                                      |
 | 0809     | Mic/Inst 9 hi-z                  | 0=off 1=on                                 |                                      |
 | 0820     | Mic/Inst 9 low cut enabled       | 0=off 1=on                                 |                                      |
