@@ -33,10 +33,10 @@ But it turned out there are quite a few cases where it's useful: anyone who has 
 | RME Fireface 802     | x       |
 | RME Fireface UCX     |         |
 | RME Fireface UCX II  |         |
-| RME Fireface UFX     | ongoing |
-| RME Fireface UFX II  |         |
+| RME Fireface UFX     | ongoing (waiting for feedback)      |
+| RME Fireface UFX II  | x       |
 | RME Fireface UFX III | x       |
-| RME Fireface UFX+    |         |
+| RME Fireface UFX+    | x       |
 
 ## Example workflows
 
