@@ -304,7 +304,8 @@ Data directory defaults: `~/Library/Application Support/de.sndtek.oscmix-server/
 ## Roadmap
 
 - Port the server to native C (already started) - this also makes it possible to run it on iOS.
-- Configuration UI for Linux (macOS already has one; iOS is possible - let me know if you need it).
+- ~~Configuration UI for Linux (macOS already has one).~~ Done.
+- iOS is possible - let me know if you need it).
 - Support for TM's `.tmss` snapshot format (in progress).
 - Adapt Qt UI, GTK UI and wsdgram to v2.
-- Optimize the web mixer's HTTP code (e.g. avoid unnecessary rendering of levels).
+- ~~Optimize the web mixer's HTTP code (e.g. avoid unnecessary rendering of levels).~~ Done.
