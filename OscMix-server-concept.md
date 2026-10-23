@@ -119,11 +119,11 @@ Each component has built-in DNS-SD support (Linux: libavahi, macOS/iOS: Apple's 
 
 Once set up, each component finds its partner automatically - even if IPs or ports have changed in the meantime.
 
-The web mixer tells you when another device is available on the network.
+The web mixer tells you when another device is available on the network. And if allowed by setup config, the device name on top expands to dropdown, where you can switch/select another device. 
 
 ### Autoconnect ("hot-plugging")
 
-On Linux, udev rules and systemd lingering can be enabled via the setup script, so hot-plugging should work.
+On Linux, udev rules and systemd lingering can be enabled via the setup script, so hot-plugging works.
 
 ### Network MIDI
 
@@ -183,7 +183,9 @@ On macOS, a native SwiftUI app serves as the configuration UI - by now a real al
 
 ### Windows
 
-oscmix and the server don't run on Windows. However, Windows works in combination with them:
+oscmix and the server were never tested on Windows. However, Windows should be possible with not too much effort.
+
+What already works:
 
 - TotalMix FX on Windows can talk to a server running on macOS/Linux, or control oscmix (see [TotalMix FX](#totalmix-fx)).
 - Like any other system, Windows can connect to the server as a client via the browser.
@@ -287,25 +289,26 @@ Data directory defaults: `~/Library/Application Support/de.sndtek.oscmix-server/
 ### Security
 
 - By default, only clients from the local network (`lan`: loopback, link-local and private ranges) may connect.
+- Can be adjusted quite granular and flexible
 - Set an auth token (random string, at least 32 characters recommended) as soon as anyone besides you can reach the server.
 - If you ever expose the server beyond the LAN, TLS plus an auth token is strongly recommended.
-- The OSC listen port is the one way to change the mixer state without a token - open it only as far as needed.
+- The OSC listen port is the one way to change the mixer state without a token. However, ACLs can be set to allow only certain sources to connect. Limit as far as needed.
 
 ## Known limitations
 
 - **TotalMix FX:** everything TM offers via "Global OSC" works, but TM itself is limited there: the Offline Device shows no levels, recorder control is limited, and only post-FX levels are sent.
-- **ALSA ctl plugin:** can't run at the same time as oscmix (the device is locked while it is being controlled). Generic ALSA mixers can't handle submixes. Currently UFX III only.
-- **iOS:** oscmix runs on iPhone/iPad, the server doesn't (yet).
-- **Windows:** neither oscmix nor the server runs on Windows (TM on Windows and browser clients work).
-- **Snapshots:** JSON only, TM's `.tmss` format is not supported yet.
-- **Qt UI, GTK UI, wsdgram:** not yet adapted to v2.
-- **Devices:** only the 802 and UFX III have been tested so far.
+- **ALSA ctl plugin:** can't run at the same time as oscmix (the device is locked while it is being controlled). Currently UFX III only.
+- **iOS:** while oscmix runs on iPhone/iPad, the server doesn't (yet).
+- **Windows:** oscmix never compiled/tested on win (but should be doable). Same for server. TM on Windows and browser clients work.
+- **Snapshots:** currently JSON only, TM's `.tmss` format is in work.
+- **Qt UI, GTK UI:** not yet adapted to v2.
 
 ## Roadmap
 
-- Port the server to native C (already started) - this also makes it possible to run it on iOS.
+- Port the server to native C (already started) - this reduces the node-related bloat.
 - ~~Configuration UI for Linux (macOS already has one).~~ Done.
-- iOS is possible - let me know if you need it).
+- iOS is possible, works - but currently not in focus (let me know if you need it).
 - Support for TM's `.tmss` snapshot format (in progress).
-- Adapt Qt UI, GTK UI and wsdgram to v2.
+- Adapt Qt UI, GTK UI to v2.
 - ~~Optimize the web mixer's HTTP code (e.g. avoid unnecessary rendering of levels).~~ Done.
+- User Access level definitions to certain controls/submixes/etc.. with some auth mechanism.
