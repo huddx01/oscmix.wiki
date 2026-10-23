@@ -4,6 +4,8 @@
 > All of this builds on Michael Forney's [oscmix](https://github.com/michaelforney/oscmix). His clean, minimal design is what made this modular approach possible in the first place - I have learned so much from it, and I still learn from it every day.
 >
 > Keep in mind: this is still rough around the edges and under active development!
+>
+> This document is stale already - several parts need an update - consider it as a basic info...
 
 The basic idea: every component can run on any host, for the widest possible compatibility across systems and environments.
 
@@ -31,9 +33,9 @@ But it turned out there are quite a few cases where it's useful: anyone who has 
 | Device               | Tested  |
 | -------------------- |:-------:|
 | RME Fireface 802     | x       |
-| RME Fireface UCX     |         |
-| RME Fireface UCX II  |         |
-| RME Fireface UFX     | ongoing (waiting for feedback)      |
+| RME Fireface UCX     | testers wanted        |
+| RME Fireface UCX II  | x       |
+| RME Fireface UFX     | x       |
 | RME Fireface UFX II  | x       |
 | RME Fireface UFX III | x       |
 | RME Fireface UFX+    | x       |
