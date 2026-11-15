@@ -1,4 +1,8 @@
-## WIP State
+## Supprted Devices Docs
+
+At least the devices listen below have been implemented and tested. 
+
+Note: These docs might be outdated. Feel free to ask me directly and personaly for current state.  
 
 ### [Fireface 802](Fireface-802)
 Based on findings from [@michaelfourney](https://github.com/michaelforney) and myself.
