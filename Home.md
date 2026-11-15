@@ -1,6 +1,6 @@
-## Supprted Devices Docs
+## Supprted Devices
 
-At least the devices listen below have been implemented and tested. 
+At least the devices listen below have been implemented and tested.
 
 Note: These docs might be outdated. Feel free to ask me directly and personaly for current state.  
 
