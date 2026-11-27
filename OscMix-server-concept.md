@@ -303,7 +303,7 @@ Data directory defaults: `~/Library/Application Support/de.sndtek.oscmix-server/
 - **Snapshots:** currently JSON only, TM's `.tmss` format is in work.
 - **Qt UI, GTK UI:** not yet adapted to v2.
 
-## Roadmap
+## To Do
 
 - Port the server to native C (already started) - this reduces the node-related bloat.
 - ~~Configuration UI for Linux (macOS already has one).~~ Done.
@@ -312,3 +312,4 @@ Data directory defaults: `~/Library/Application Support/de.sndtek.oscmix-server/
 - Adapt Qt UI, GTK UI to v2.
 - ~~Optimize the web mixer's HTTP code (e.g. avoid unnecessary rendering of levels).~~ Done.
 - User Access level definitions to certain controls/submixes/etc.. with some auth mechanism.
+- Adapt further devices (BBF variants: started investigations)
