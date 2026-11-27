@@ -1,8 +1,17 @@
-## Supprted Devices
+## Supported Devices
 
-At least the devices listen below have been implemented and tested.
+* RME Fireface 802
+* RME Fireface UCX
+* RME Fireface UCX II
+* RME Fireface UFX
+* RME Fireface UFX II
+* RME Fireface UFX III
+* RME Fireface UFX+
 
-Note: These docs might be outdated. Feel free to ask me directly and personaly for current state.  
+## Device Documentation
+
+> [!NOTE] 
+> Most of the device documentation is outdated. Feel free to ask me directly for current state.  
 
 ### [Fireface 802](Fireface-802)
 Based on findings from [@michaelfourney](https://github.com/michaelforney) and myself.
@@ -38,8 +47,6 @@ See [Fireface UFX+ Support](https://github.com/huddx01/oscmix/issues/24) issue f
 
 Based on findings from [@michaelfourney](https://github.com/michaelforney)'s [Wiki](https://github.com/michaelforney/oscmix/wiki/Fireface-UFX-).
 
----
-
 ### Further Information
 https://github.com/michaelforney/oscmix/wiki
 
@@ -56,15 +63,17 @@ Current state of the oscmixQt application doc.
 ## OSC APIs
 
 ### [oscmix OSC API](oscmix-OSC-API)
+> [!WARNING]
+> The oscmix OSC API is outdated and kept for reference. It will be updated with publish of upcoming v2.x release.
 
-The native API exposed by oscmix to OSC clients.
+The (old) native API exposed by oscmix to OSC clients.
 
 - [API Reference](oscmix-OSC-API)
 
-### [TotalMix (Global-) OSC API](TotalMix-FX-OSC-API)
+### [TotalMix FX 2.1x and OSC API](TotalMix-FX-OSC-API)
 
-RME introduced Global OSC support in TotalMix FX 2.1 alpha 2 (released March 2026).
-Included here as a reference for the upcoming Qt UI, abbreviated from RME's official documentation.
+RME introduced Global OSC support in TotalMix FX 2.1x.
+See RME's official links to latest TM version and its API as reference below.
 
-- [API Reference](TotalMix-FX-OSC-API)
-- [RME announcement](https://forum.rme-audio.de/viewtopic.php?pid=249699#p249699)
+- [RME TotalMix FX 2.1 Thread](https://forum.rme-audio.de/viewtopic.php?id=43485)
+- [RME Global OSC Protocol (currently beta 2)](https://www.rme-audio.de/downloads/globalosc_protocol_b2.zip)
